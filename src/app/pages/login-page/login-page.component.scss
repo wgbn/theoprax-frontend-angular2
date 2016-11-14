@@ -1,0 +1,24 @@
+@import '../../../scss/imports.scss';
+
+.login-page-component {
+    @extend %cover;
+    @extend %fullscreen;
+    @extend %flex-center-center;
+
+    .box-login {
+        width: 90%;
+        max-width: 400px;
+        padding: 2em;
+        background-color: rgba(255,255,255,.85);
+
+        h4 {
+            margin: 0;
+            padding: 0;
+            font-weight: 200;
+        }
+
+        button {
+            width: 100%;
+        }
+    }
+}

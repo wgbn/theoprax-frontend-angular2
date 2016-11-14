@@ -1,0 +1,41 @@
+@import 'scss/imports';
+//@import "../node_modules/materialize-css/dist/css/materialize.css";
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.app-loading {
+    @extend %flex-center-center;
+    width: 100vw;
+    height: 100vh;
+
+    img {
+        max-width: 150px;
+        animation: animacao .7s infinite;
+    }
+}
+
+@keyframes animacao {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    99% {
+        transform: scale(1);
+    }
+}
+
+.active-button-raised {
+    color: #fff;
+}
+.active-button-flat {
+    color: #2196f3;
+}

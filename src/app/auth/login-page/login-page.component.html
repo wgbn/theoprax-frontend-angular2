@@ -5,17 +5,17 @@
     <h4 class="center-align">Login</h4>
 
     <div class="input-field">
-      <input id="email" type="text" class="validate">
+      <input id="email" type="text" class="validate" [(ngModel)]="user">
       <label for="email">E-mail</label>
     </div>
 
     <div class="input-field">
-      <input id="password" type="password" class="validate">
+      <input id="password" type="password" class="validate" [(ngModel)]="password">
       <label for="password">Senha</label>
     </div>
 
     <!--button class="waves-effect teal btn-flat text-lighten-4">Entrar</button-->
-    <button activeButton="flat">Entrar</button>
+    <button activeButton="flat" (click)="goLogin()">Entrar</button>
 
   </div>
 

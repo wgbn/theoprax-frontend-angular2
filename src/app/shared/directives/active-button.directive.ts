@@ -8,7 +8,6 @@ export class ActiveButtonDirective implements OnInit {
   constructor(private el: ElementRef, private renderer: Renderer) { }
 
   ngOnInit() {
-    console.log(this.tema);
     this.renderer.setElementClass(this.el.nativeElement, 'waves-effect', true);
 
     if (this.tema == 'raised') {

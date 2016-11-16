@@ -10,13 +10,24 @@ export class UserService {
 
   isLogged() {
     let user = sessionStorage.getItem('user');
-    setTimeout(() => this.router.navigate(['login']), 100);
+
+    setTimeout(() => {
+      if (user === null)
+        this.router.navigate(['login']);
+    }, 100);
+
     return user !== null;
   }
 
   loginUser(_user): Observable<any> {
     sessionStorage.setItem('user', JSON.stringify(_user));
-    return new Observable<any>();
+
+    let result: Observable<any> = Observable.create((subscriber) => {
+      subscriber.next(_user);
+      subscriber.complete();
+    });
+    
+    return result;
   }
 
 }

@@ -8,6 +8,7 @@ import "materialize-css";
 
 import { ActiveButtonDirective } from './directives/active-button.directive';
 import { NotFoundPageComponent } from './not-found-page/not-found-page.component';
+import { LayoutComponent } from './layout/layout.component';
 
 @NgModule({
     imports: [
@@ -18,14 +19,16 @@ import { NotFoundPageComponent } from './not-found-page/not-found-page.component
     ],
     declarations: [
         ActiveButtonDirective,
-        NotFoundPageComponent
+        NotFoundPageComponent,
+        LayoutComponent
     ],
     providers: [
         /* serviços */
     ],
     exports: [
         FormsModule,
-        ActiveButtonDirective
+        ActiveButtonDirective,
+        LayoutComponent
     ]
 })
 export class SharedModule { }

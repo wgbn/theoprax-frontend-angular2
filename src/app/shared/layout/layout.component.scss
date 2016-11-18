@@ -1,0 +1,12 @@
+@import '../../../scss/imports';
+
+.app-layout-component {
+
+    .brand-logo {
+        @extend %flex-center-center;
+        height: 100%;
+        //background-color: #fff;
+        padding: 0 1em;
+    }
+
+}

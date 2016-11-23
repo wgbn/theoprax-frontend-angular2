@@ -6,6 +6,7 @@ import { AuthGuard } from './auth.guard';
 import { UserService } from './user.service';
 import { LoginPageComponent } from './login-page/login-page.component';
 import { UsersPageComponent } from './users-page/users-page.component';
+import { RolesPageComponent } from './roles-page/roles-page.component';
 
 @NgModule({
     imports: [
@@ -17,7 +18,8 @@ import { UsersPageComponent } from './users-page/users-page.component';
     ],
     declarations: [
         LoginPageComponent,
-        UsersPageComponent
+        UsersPageComponent,
+        RolesPageComponent
     ],
     providers: [
         AuthGuard,

@@ -5,6 +5,7 @@ import { SharedModule } from '../shared/shared.module';
 import { AuthGuard } from './auth.guard';
 import { UserService } from './user.service';
 import { LoginPageComponent } from './login-page/login-page.component';
+import { UsersPageComponent } from './users-page/users-page.component';
 
 @NgModule({
     imports: [
@@ -15,7 +16,8 @@ import { LoginPageComponent } from './login-page/login-page.component';
         /* components compartilhados */
     ],
     declarations: [
-        LoginPageComponent
+        LoginPageComponent,
+        UsersPageComponent
     ],
     providers: [
         AuthGuard,

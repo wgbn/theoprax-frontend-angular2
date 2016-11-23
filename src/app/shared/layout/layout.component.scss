@@ -9,4 +9,36 @@
         padding: 0 1em;
     }
 
+    .menu-config-container {
+        position: relative;
+
+        .menu-config {
+            @include box-shadow(0, 0, 6px, rgba(0,0,0,.4));
+            position: absolute;
+            top: 60px;
+            right: 10px;
+            width: 150px;
+            display: none;
+            background-color: #fff;
+
+            a {
+                display: block;
+                padding: .8em;
+                line-height: normal;
+                border-bottom: 1px dashed #e9e9e9;
+                color: #039be5;
+            }
+            a:last-child {
+                border-bottom: 0;
+            }
+
+        }
+    }
+
+    .menu-config-container:hover {
+        .menu-config {
+            display: block;
+        }
+    }
+
 }

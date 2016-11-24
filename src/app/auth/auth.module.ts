@@ -7,6 +7,7 @@ import { UserService } from './user.service';
 import { LoginPageComponent } from './login-page/login-page.component';
 import { UsersPageComponent } from './users-page/users-page.component';
 import { RolesPageComponent } from './roles-page/roles-page.component';
+import { RolesNewPageComponent } from './roles-new-page/roles-new-page.component';
 
 @NgModule({
     imports: [
@@ -19,7 +20,8 @@ import { RolesPageComponent } from './roles-page/roles-page.component';
     declarations: [
         LoginPageComponent,
         UsersPageComponent,
-        RolesPageComponent
+        RolesPageComponent,
+        RolesNewPageComponent
     ],
     providers: [
         AuthGuard,

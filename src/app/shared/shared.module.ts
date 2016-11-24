@@ -9,6 +9,7 @@ import "materialize-css";
 import { ActiveButtonDirective } from './directives/active-button.directive';
 import { NotFoundPageComponent } from './not-found-page/not-found-page.component';
 import { LayoutComponent } from './layout/layout.component';
+import { NoLinkDirective } from './directives/no-link.directive';
 
 @NgModule({
     imports: [
@@ -20,7 +21,8 @@ import { LayoutComponent } from './layout/layout.component';
     declarations: [
         ActiveButtonDirective,
         NotFoundPageComponent,
-        LayoutComponent
+        LayoutComponent,
+        NoLinkDirective
     ],
     providers: [
         /* serviços */
@@ -28,7 +30,8 @@ import { LayoutComponent } from './layout/layout.component';
     exports: [
         FormsModule,
         ActiveButtonDirective,
-        LayoutComponent
+        LayoutComponent,
+        NoLinkDirective
     ]
 })
 export class SharedModule { }

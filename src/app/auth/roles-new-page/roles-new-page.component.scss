@@ -1,0 +1,19 @@
+@import '../../../scss/imports';
+
+.roles-new-page-component {
+    height: 100vh;
+    overflow: auto;
+
+    .roles-new-page-content {
+        margin-top: 64px;
+        padding: 0;
+
+        .breadcrumb {
+            .nav-wrapper {
+                .col {
+                    padding-left: 1em;
+                }
+            }
+        }
+    }
+}

@@ -4,19 +4,19 @@
     <div class="nav-wrapper">
 
       <a href="#!" class="brand-logo">
-        <!--img src="assets/img/logo-senai.png" alt=""-->
+        <img src="assets/img/logo-senai.png" alt="">
       </a>
 
       <ul class="right hide-on-med-and-down">
-        <li><a href="#" class="waves-effect waves-light btn white blue-text">Captação</a></li>
-        <li><a href="#" class="waves-effect waves-light btn white blue-text">Planejamento</a></li>
-        <li><a href="#" class="waves-effect waves-light btn white blue-text">Execução</a></li>
-        <li><a href="#" class="menu-config-container">
+        <li><a noLink="captacao" class="waves-effect waves-light btn white blue-text">Captação</a></li>
+        <li><a noLink="planejamento" class="waves-effect waves-light btn white blue-text">Planejamento</a></li>
+        <li><a noLink="execucao" class="waves-effect waves-light btn white blue-text">Execução</a></li>
+        <li><a class="menu-config-container" noLink>
           <i class="material-icons">settings</i>
           
           <div class="menu-config">
-            <span (click)="linkClick('users')">Usuários</span>
-            <span (click)="linkClick('roles')">Regras</span>
+            <a noLink="users">Usuários</a>
+            <a noLink="roles">Regras</a>
           </div>
 
         </a></li>

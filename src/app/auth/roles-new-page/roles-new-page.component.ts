@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+
+import { RoleService } from '../role.service';
 
 @Component({
   selector: 'app-roles-new-page',
@@ -7,9 +10,23 @@ import { Component, OnInit } from '@angular/core';
 })
 export class RolesNewPageComponent implements OnInit {
 
-  constructor() { }
+  nome: string;
+  descricao: string;
 
-  ngOnInit() {
+  constructor(private roleService: RoleService, private router: Router) { }
+
+  ngOnInit() { }
+
+  saveRole() {
+    if (this.nome && this.descricao) {
+      this.roleService.saveRole({ nome: this.nome, descricao: this.descricao }).subscribe(
+        success => {
+          if (success.status == 201)
+            this.router.navigate(['/roles']);
+        },
+        err => console.log(err)
+      );
+    }
   }
 
 }

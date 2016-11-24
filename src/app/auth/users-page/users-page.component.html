@@ -1,3 +1,29 @@
-<app-layout></app-layout>
+<div class="users-page-component">
 
-usuarios-page works!
+    <app-layout></app-layout>
+
+    <div class="fixed-action-btn">
+        <a class="btn-floating btn-large waves-effect waves-light red" noLink="users/new"><i class="material-icons">add</i></a>
+    </div>
+
+    <div class="users-content">
+
+        <app-barra-titulo title="Gerenciamento de Usuários"></app-barra-titulo>
+        
+        <table class="striped bordered">
+            <thead>
+                <tr>
+                    <th data-field="nome" class="regra">Usuário</th>
+                    <th data-field="descricao" class="descricao">Descrição</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let role of roles">
+                    <td>{{role.nome}}</td>
+                    <td>{{role.descricao}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

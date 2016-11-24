@@ -1,0 +1,16 @@
+@import '../../../scss/imports';
+
+.dashboard-page-component {
+    height: 100vh;
+    overflow: auto;
+
+    .dashboard-content {
+        margin-top: 64px;
+        padding: 1em;
+
+        table {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+    }
+}

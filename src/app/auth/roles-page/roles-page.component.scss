@@ -6,11 +6,18 @@
 
     .roles-content {
         margin-top: 64px;
-        padding: 1em;
+        padding: 0;
 
         table {
             max-width: 960px;
             margin: 0 auto;
+
+            .regra {
+                width: 30%;
+            }
+            .descricao {
+                width: 70%;
+            }
         }
     }
 }

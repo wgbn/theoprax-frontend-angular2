@@ -6,20 +6,30 @@ import { Observable } from 'rxjs/Observable';
 @Injectable()
 export class RoleService {
 
-  private url: string = 'http://';
+  private url: string = 'http://api.sgtp.tk/api';
   private headers: Headers = new Headers();
   private options: RequestOptions;
 
   constructor(private http: Http) {
+    let token = JSON.parse(sessionStorage.getItem('user')).token;
     this.headers.append('Content-Type', 'application/json');
+    this.headers.append('Authorization', 'Bearer ' + token);
     this.options = new RequestOptions({ headers: this.headers });
   }
 
   getRoles() {
-    return this.http.get(this.url + 'getEstados', this.options)
+    return this.http.get(this.url + '/role', this.options)
       .map(res => {
         let body = res.json();
         return body || {};
+      })
+      .catch(this.handleError);
+  }
+
+  saveRole(role) {
+    return this.http.post(this.url + '/role', role, this.options)
+      .map(res => {
+        return res;
       })
       .catch(this.handleError);
   }
@@ -31,10 +41,10 @@ export class RoleService {
       const body = error.json() || '';
       const err = body.error || JSON.stringify(body);
       errMsg = `${error.status} - ${error.statusText || ''} ${err}`;
+      console.error('o erro', body.message);
     } else {
       errMsg = error.message ? error.message : error.toString();
     }
-    console.error(errMsg);
     return Observable.throw(errMsg);
   }
 

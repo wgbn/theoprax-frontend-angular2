@@ -3,25 +3,32 @@
   <nav class="blue lighten-3" materialize>
     <div class="nav-wrapper">
 
-      <a href="#!" class="brand-logo">
-        <img src="assets/img/logo-senai.png" alt="">
+      <a href="#" noLink="/" class="brand-logo">
+        <!--img src="assets/img/logo-senai.png" alt=""-->
       </a>
 
       <ul class="right hide-on-med-and-down">
         <li><a noLink="captacao" class="waves-effect waves-light btn white blue-text">Captação</a></li>
         <li><a noLink="planejamento" class="waves-effect waves-light btn white blue-text">Planejamento</a></li>
         <li><a noLink="execucao" class="waves-effect waves-light btn white blue-text">Execução</a></li>
-        <li><a class="menu-config-container" noLink>
-          <i class="material-icons">settings</i>
-          
-          <div class="menu-config">
-            <a noLink="users">Usuários</a>
-            <a noLink="roles">Regras</a>
-          </div>
-
-        </a></li>
+        <li><a class="menu-config-container" noLink (click)="settingsClick()"><i class="material-icons">settings</i></a></li>
       </ul>
     </div>
   </nav>
+
+</div>
+
+<div class="menu-config" [ngClass]="{'menu-config-open': showSettings}">
+
+  <nav class="grey lighten-1 barra-settings">
+    <strong>Configurações</strong>
+    <a href="#" noLink (click)="settingsClick()" class="grey "><i class="material-icons">arrow_forward</i></a>
+  </nav>
+  
+  <div class="links">
+    <span>gerenciar</span>
+    <a noLink="users">Usuários</a>
+    <a noLink="roles">Regras</a>
+  </div>
 
 </div>

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { RoleService } from '../role.service';
 
 @Component({
   selector: 'app-roles-page',
@@ -7,9 +8,15 @@ import { Component, OnInit } from '@angular/core';
 })
 export class RolesPageComponent implements OnInit {
 
-  constructor() { }
+  roles: Array<any> = [];
+
+  constructor(private roleService: RoleService) { }
 
   ngOnInit() {
+    this.roleService.getRoles().subscribe(
+      result => this.roles = result.roles,
+      err => console.log(err)
+    );
   }
 
 }

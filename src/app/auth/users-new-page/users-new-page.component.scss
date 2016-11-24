@@ -1,0 +1,28 @@
+@import '../../../scss/imports';
+
+.users-new-page-component {
+    height: 100vh;
+    overflow: auto;
+
+    .users-new-content {
+        margin-top: 64px;
+        padding: 0;
+
+        .breadcrumb {
+            .nav-wrapper {
+                .col {
+                    padding-left: 1em;
+                }
+            }
+        }
+
+        .form-user {
+            width: 600px;
+            margin: 2em auto 0;
+
+            .botao {
+                text-align: center;
+            }
+        }
+    }
+}

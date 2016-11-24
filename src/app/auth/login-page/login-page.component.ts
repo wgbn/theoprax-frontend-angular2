@@ -22,9 +22,12 @@ export class LoginPageComponent implements OnInit {
 
   goLogin() {
     if (this.user && this.password) {
-      this.userService.loginUser({ user: this.user, password: this.password }).subscribe(
-        success => this.router.navigate(['/']),
-        error => {}
+      this.userService.loginUser({ email: this.user, password: this.password }).subscribe(
+        success => {
+          this.userService.setLogged({ email: this.user, token: success.token });
+          this.router.navigate(['/'])
+        },
+        error => console.log(error)
       );
     }
   }

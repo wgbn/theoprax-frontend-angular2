@@ -7,8 +7,14 @@ import { Component, OnInit } from '@angular/core';
 })
 export class LayoutComponent implements OnInit {
 
+  showSettings: boolean = false;
+
   constructor() { }
 
   ngOnInit() { }
+
+  settingsClick() {
+    this.showSettings = !this.showSettings;
+  }
 
 }

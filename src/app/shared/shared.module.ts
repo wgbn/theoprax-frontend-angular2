@@ -10,6 +10,7 @@ import { ActiveButtonDirective } from './directives/active-button.directive';
 import { NotFoundPageComponent } from './not-found-page/not-found-page.component';
 import { LayoutComponent } from './layout/layout.component';
 import { NoLinkDirective } from './directives/no-link.directive';
+import { BarraTituloComponent } from './barra-titulo/barra-titulo.component';
 
 @NgModule({
     imports: [
@@ -22,7 +23,8 @@ import { NoLinkDirective } from './directives/no-link.directive';
         ActiveButtonDirective,
         NotFoundPageComponent,
         LayoutComponent,
-        NoLinkDirective
+        NoLinkDirective,
+        BarraTituloComponent
     ],
     providers: [
         /* serviços */
@@ -31,7 +33,8 @@ import { NoLinkDirective } from './directives/no-link.directive';
         FormsModule,
         ActiveButtonDirective,
         LayoutComponent,
-        NoLinkDirective
+        NoLinkDirective,
+        BarraTituloComponent
     ]
 })
 export class SharedModule { }

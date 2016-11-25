@@ -14,6 +14,7 @@ export class UsersNewPageComponent implements OnInit {
   user: any = {};
   roles: Array<any> = [];
   userRoles: Array<number> = [];
+  showLoader: boolean = false;
 
   @Output() newUserResult: EventEmitter<any> = new EventEmitter<any>();
 
@@ -31,17 +32,24 @@ export class UsersNewPageComponent implements OnInit {
   }
 
   saveUser() {
-    if (this.user.nome && this.user.password && this.user.email) {
+    if (this.user.nome && this.user.password && this.user.email && this.userRoles.length) {
+      this.showLoader = true;
+
+      this.user.roles = this.userRoles;
+
       this.userService.saveUser(this.user).subscribe(
         result => {
-          if (result.status && result.status == 200){ 
-            //this.router.navigate(['/users']);
+          this.showLoader = false;
+          if (result.status && result.status == 201){ 
             this.newUserResult.emit(true);
             this.user = {};
             this.userRoles = [];
           }
         },
-        err => console.log(err)
+        err => {
+          console.log(err);
+          this.showLoader = false;
+        }
       );
     }
   }

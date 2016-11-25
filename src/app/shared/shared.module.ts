@@ -14,6 +14,9 @@ import { BarraTituloComponent } from './barra-titulo/barra-titulo.component';
 import { LoaderComponent } from './loader/loader.component';
 import { DrawerComponent } from './drawer/drawer.component';
 
+import { UtilsService } from './utils.service';
+import { ItemOptionsComponent } from './item-options/item-options.component';
+
 @NgModule({
     imports: [
         CommonModule,
@@ -28,10 +31,11 @@ import { DrawerComponent } from './drawer/drawer.component';
         NoLinkDirective,
         BarraTituloComponent,
         LoaderComponent,
-        DrawerComponent
+        DrawerComponent,
+        ItemOptionsComponent
     ],
     providers: [
-        /* serviços */
+        UtilsService
     ],
     exports: [
         FormsModule,
@@ -40,7 +44,8 @@ import { DrawerComponent } from './drawer/drawer.component';
         NoLinkDirective,
         BarraTituloComponent,
         LoaderComponent,
-        DrawerComponent
+        DrawerComponent   ,
+        ItemOptionsComponent     
     ]
 })
 export class SharedModule { }

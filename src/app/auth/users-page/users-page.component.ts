@@ -24,13 +24,11 @@ export class UsersPageComponent implements OnInit {
     this.userService.getUsers().subscribe(
       result => {
         this.showLoader = false;
-        if (result.status == 200) {
-          this.users = result.json().users;
-        }
+        this.users = result;
       },
       err => {
         this.showLoader = false;
-        console.log(err);
+        console.log('err', err);
       }
     );
   }

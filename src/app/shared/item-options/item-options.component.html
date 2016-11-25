@@ -1,0 +1,7 @@
+<div class="item-options-component">
+  <a href="#" noLink (click)="openItemMenu()" class="open-menu"><i class="material-icons">more_vert</i></a>
+  <div class="item-menu" [ngClass]="{'menu-item-active': showMenu}">
+    <a href="#" noLink (click)="editItem()"><i class="material-icons">edit</i></a>
+    <a href="#" noLink (click)="deleteItem()"><i class="material-icons">delete</i></a>
+  </div>
+</div>

@@ -30,9 +30,11 @@
         <label>Permissões de acesso</label>
       </div>
 
-      <div class="botao">
+      <div class="botao" *ngIf="!showLoader">
         <button activeButton="flat" (click)="saveUser()">Salvar</button>
       </div>
+
+      <app-loader *ngIf="showLoader"></app-loader>
 
     </div>
 

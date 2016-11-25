@@ -20,6 +20,7 @@
                     <th data-field="nome" class="nome">Usuário</th>
                     <th data-field="email" class="email">Descrição</th>
                     <th data-field="regras" class="regras">Regras de Acesso</th>
+                    <th data-field="opcoes" class="opcoes"> </th>
                 </tr>
             </thead>
 
@@ -27,7 +28,12 @@
                 <tr *ngFor="let user of users">
                     <td>{{user.nome}}</td>
                     <td>{{user.email}}</td>
-                    <td>{{user.roles}}</td>
+                    <td class="regras">
+                        <span *ngFor="let role of user.roles">{{role.nome}}</span>
+                    </td>
+                    <td>
+                        <app-item-options [item]="user"></app-item-options>
+                    </td>
                 </tr>
             </tbody>
         </table>
@@ -35,5 +41,5 @@
 </div>
 
 <app-drawer title="Novo Usuário" width="400px" [showDrawer]="showNewUser" (drawerResult)="onDrawerResult($event)">
-    <app-users-new-page (newRoleResult)="onNewUserResult($event)"></app-users-new-page>
+    <app-users-new-page (newUserResult)="onNewUserResult($event)"></app-users-new-page>
 </app-drawer>

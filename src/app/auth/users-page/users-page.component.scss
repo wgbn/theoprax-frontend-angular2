@@ -21,6 +21,15 @@
             }
             .regras {
                 width: 40%;
+
+                span {
+                    @include border-radius(3px);
+                    display: inline-block;
+                    padding: .2em .4em;
+                    border: 1px solid #c0c0c0;
+                    margin: .2em;
+                    font-size: .8em;
+                }
             }
         }
     }

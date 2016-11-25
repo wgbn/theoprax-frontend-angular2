@@ -41,7 +41,6 @@ export class RoleService {
       const body = error.json() || '';
       const err = body.error || JSON.stringify(body);
       errMsg = `${error.status} - ${error.statusText || ''} ${err}`;
-      console.error('o erro', body.message);
     } else {
       errMsg = error.message ? error.message : error.toString();
     }

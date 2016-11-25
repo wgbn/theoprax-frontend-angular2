@@ -1,8 +1,15 @@
 <nav class="indigo lighten-5 barra-titulo">
   <div class="nav-wrapper">
+
     <a href="#" noLink class="brand-logo center">{{title}}</a>
+
     <ul id="nav-mobile" class="left hide-on-med-and-down">
       <li><a href="#" noLink (click)="return()"><i class="material-icons">arrow_back</i></a></li>
     </ul>
+
+    <ul id="nav-mobile" class="right hide-on-med-and-down">
+      <ng-content></ng-content>
+    </ul>
+
   </div>
 </nav>

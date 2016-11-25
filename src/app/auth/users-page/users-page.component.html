@@ -2,28 +2,38 @@
 
     <app-layout></app-layout>
 
-    <div class="fixed-action-btn">
+    <!--div class="fixed-action-btn">
         <a class="btn-floating btn-large waves-effect waves-light red" noLink="users/new"><i class="material-icons">add</i></a>
-    </div>
+    </div-->
 
     <div class="users-content">
 
-        <app-barra-titulo title="Gerenciamento de Usuários"></app-barra-titulo>
+        <app-barra-titulo title="Gerenciamento de Usuários">
+            <li><a href="#" noLink (click)="newUserClick()" class="btn">Novo Usuário</a></li>
+        </app-barra-titulo>
+
+        <app-loader class="loader" *ngIf="showLoader"></app-loader>
         
-        <table class="striped bordered">
+        <table class="striped bordered" *ngIf="!showLoader">
             <thead>
                 <tr>
-                    <th data-field="nome" class="regra">Usuário</th>
-                    <th data-field="descricao" class="descricao">Descrição</th>
+                    <th data-field="nome" class="nome">Usuário</th>
+                    <th data-field="email" class="email">Descrição</th>
+                    <th data-field="regras" class="regras">Regras de Acesso</th>
                 </tr>
             </thead>
 
             <tbody>
-                <tr *ngFor="let role of roles">
-                    <td>{{role.nome}}</td>
-                    <td>{{role.descricao}}</td>
+                <tr *ngFor="let user of users">
+                    <td>{{user.nome}}</td>
+                    <td>{{user.email}}</td>
+                    <td>{{user.roles}}</td>
                 </tr>
             </tbody>
         </table>
     </div>
 </div>
+
+<app-drawer title="Novo Usuário" width="400px" [showDrawer]="showNewUser" (drawerResult)="onDrawerResult($event)">
+    <app-users-new-page (newRoleResult)="onNewUserResult($event)"></app-users-new-page>
+</app-drawer>

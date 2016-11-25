@@ -1,24 +1,26 @@
 @import '../../../scss/imports';
 
 .roles-new-page-component {
-    height: 100vh;
-    overflow: auto;
+    /*height: 100vh;
+    overflow: auto;*/
 
     .roles-new-page-content {
-        margin-top: 64px;
-        padding: 0;
+        /*margin-top: 64px;
+        padding: 0;*/
 
-        .breadcrumb {
+        /*.breadcrumb {
             .nav-wrapper {
                 .col {
                     padding-left: 1em;
                 }
             }
-        }
+        }*/
 
         .form-role {
-            width: 500px;
-            margin: 2em auto 0;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 1em;
 
             .botao {
                 text-align: center;

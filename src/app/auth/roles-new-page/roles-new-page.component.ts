@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+//import { Router } from '@angular/router';
 
 import { RoleService } from '../role.service';
 
@@ -10,19 +10,26 @@ import { RoleService } from '../role.service';
 })
 export class RolesNewPageComponent implements OnInit {
 
-  nome: string;
-  descricao: string;
+  role: any = {};
 
-  constructor(private roleService: RoleService, private router: Router) { }
+  @Output() newRoleResult: EventEmitter<any> = new EventEmitter<any>();
+
+  constructor(
+    private roleService: RoleService, 
+    //private router: Router
+  ) { }
 
   ngOnInit() { }
 
   saveRole() {
-    if (this.nome && this.descricao) {
-      this.roleService.saveRole({ nome: this.nome, descricao: this.descricao }).subscribe(
+    if (this.role.nome && this.role.descricao) {
+      this.roleService.saveRole({ nome: this.role.nome, descricao: this.role.descricao }).subscribe(
         success => {
-          if (success.status == 201)
-            this.router.navigate(['/roles']);
+          if (success.status == 201){
+            //this.router.navigate(['/roles']);
+            this.role = {};
+            this.newRoleResult.emit(true);
+          }
         },
         err => console.log(err)
       );

@@ -12,7 +12,9 @@ export class UserService {
   private options: RequestOptions;
 
   constructor(private router: Router, private http: Http) {
+    let token = JSON.parse(sessionStorage.getItem('user')).token;
     this.headers.append('Content-Type', 'application/json');
+    this.headers.append('Authorization', 'Bearer ' + token);
     this.options = new RequestOptions({ headers: this.headers });
   }
 
@@ -47,6 +49,14 @@ export class UserService {
 
   saveUser(_user) {
     return this.http.post(this.url + '/auth/signup', _user, this.options)
+      .map(res => {
+        return res || {};
+      })
+      .catch(this.handleError);
+  }
+
+  getUsers() {
+    return this.http.get(this.url + '/user', this.options)
       .map(res => {
         return res || {};
       })

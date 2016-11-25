@@ -11,6 +11,8 @@ import { NotFoundPageComponent } from './not-found-page/not-found-page.component
 import { LayoutComponent } from './layout/layout.component';
 import { NoLinkDirective } from './directives/no-link.directive';
 import { BarraTituloComponent } from './barra-titulo/barra-titulo.component';
+import { LoaderComponent } from './loader/loader.component';
+import { DrawerComponent } from './drawer/drawer.component';
 
 @NgModule({
     imports: [
@@ -24,7 +26,9 @@ import { BarraTituloComponent } from './barra-titulo/barra-titulo.component';
         NotFoundPageComponent,
         LayoutComponent,
         NoLinkDirective,
-        BarraTituloComponent
+        BarraTituloComponent,
+        LoaderComponent,
+        DrawerComponent
     ],
     providers: [
         /* serviços */
@@ -34,7 +38,9 @@ import { BarraTituloComponent } from './barra-titulo/barra-titulo.component';
         ActiveButtonDirective,
         LayoutComponent,
         NoLinkDirective,
-        BarraTituloComponent
+        BarraTituloComponent,
+        LoaderComponent,
+        DrawerComponent
     ]
 })
 export class SharedModule { }

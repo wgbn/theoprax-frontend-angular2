@@ -1,0 +1,12 @@
+<div class="drawer-component" [style.width]="width" [style.right]="right">
+
+  <nav class="grey lighten-1 barra-drawer">
+    <strong>{{title}}</strong>
+    <a href="#" noLink (click)="drawerClick()" class="grey "><i class="material-icons">arrow_forward</i></a>
+  </nav>
+  
+  <div class="drawer-content">
+    <ng-content></ng-content>
+  </div>
+
+</div>

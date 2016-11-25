@@ -1,24 +1,26 @@
 @import '../../../scss/imports';
 
 .users-new-page-component {
-    height: 100vh;
-    overflow: auto;
+    /*height: 100vh;
+    overflow: auto;*/
 
     .users-new-content {
-        margin-top: 64px;
-        padding: 0;
+        /*margin-top: 64px;
+        padding: 0;*/
 
-        .breadcrumb {
+        /*.breadcrumb {
             .nav-wrapper {
                 .col {
                     padding-left: 1em;
                 }
             }
-        }
+        }*/
 
         .form-user {
-            width: 600px;
-            margin: 2em auto 0;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1em;
 
             .botao {
                 text-align: center;

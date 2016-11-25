@@ -8,9 +8,13 @@
         margin-top: 64px;
         padding: 0;
 
+        .loader {
+            margin-top: 2em;
+        }
+
         table {
             max-width: 960px;
-            margin: 0 auto;
+            margin: 1em auto;
 
             .regra {
                 width: 30%;

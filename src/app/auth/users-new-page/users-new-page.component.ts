@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+//import { Router } from '@angular/router';
 
 import { UserService } from '../user.service';
 import { RoleService } from '../role.service';
@@ -13,17 +13,20 @@ export class UsersNewPageComponent implements OnInit {
 
   user: any = {};
   roles: Array<any> = [];
+  userRoles: Array<number> = [];
+
+  @Output() newUserResult: EventEmitter<any> = new EventEmitter<any>();
 
   constructor(
     private roleService: RoleService, 
     private userService: UserService,
-    private router: Router
+    //private router: Router
   ) { }
 
   ngOnInit() {
     this.roleService.getRoles().subscribe(
       result => this.roles = result.roles,
-      err => console.log(err)
+      err => console.log('deu erro', err)
     );
   }
 
@@ -31,8 +34,12 @@ export class UsersNewPageComponent implements OnInit {
     if (this.user.nome && this.user.password && this.user.email) {
       this.userService.saveUser(this.user).subscribe(
         result => {
-          if (result.status && result.status == 200)
-            this.router.navigate(['/users']);
+          if (result.status && result.status == 200){ 
+            //this.router.navigate(['/users']);
+            this.newUserResult.emit(true);
+            this.user = {};
+            this.userRoles = [];
+          }
         },
         err => console.log(err)
       );

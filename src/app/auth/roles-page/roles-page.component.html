@@ -3,14 +3,18 @@
     <app-layout></app-layout>
 
     <!--div class="fixed-action-btn">
-        <a class="btn-floating btn-large waves-effect waves-light red" noLink="roles/new"><i class="material-icons">add</i></a>
+        <a class="btn-floating btn-large red" noLink (click)="newRoleClick()"><i class="material-icons">add</i></a>
     </div-->
 
     <div class="roles-content">
 
-        <app-barra-titulo title="Gerenciamento de Regras"></app-barra-titulo>
+        <app-barra-titulo title="Gerenciamento de Regras">
+            <li><a href="#" noLink (click)="newRoleClick()" class="btn">Nova Regra</a></li>
+        </app-barra-titulo>
 
-        <table class="striped bordered">
+        <app-loader class="loader" *ngIf="showLoader"></app-loader>
+
+        <table class="striped bordered" *ngIf="!showLoader">
             <thead>
                 <tr>
                     <th data-field="nome" class="regra">Regra</th>
@@ -28,3 +32,7 @@
     </div>
 
 </div>
+
+<app-drawer title="Nova Regra" width="400px" [showDrawer]="showNewRole" (drawerResult)="onDrawerResult($event)">
+    <app-roles-new-page (newRoleResult)="onNewRoleResult($event)"></app-roles-new-page>
+</app-drawer>

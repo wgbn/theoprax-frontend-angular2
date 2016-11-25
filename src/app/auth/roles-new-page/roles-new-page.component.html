@@ -1,27 +1,21 @@
 <div class="roles-new-page-component">
 
-  <app-layout></app-layout>
+  <!--app-layout></app-layout-->
 
   <div class="roles-new-page-content">
 
-    <app-barra-titulo title="Nova Regra"></app-barra-titulo>
+    <!--app-barra-titulo title="Nova Regra"></app-barra-titulo-->
 
     <div class="form-role">
 
       <div class="input-field">
-        <input id="nome" type="text" class="validate" [(ngModel)]="nome" [ngModelOptions]="{standalone: true}">
+        <input id="nome" type="text" class="validate" [(ngModel)]="role.nome" [ngModelOptions]="{standalone: true}">
         <label for="nome">Nome</label>
       </div>
 
-      <div class="row">
-        <form class="col s12">
-          <div class="row">
-            <div class="input-field col s12">
-              <textarea id="descricao" class="materialize-textarea" [(ngModel)]="descricao" [ngModelOptions]="{standalone: true}"></textarea>
-              <label for="descricao">Descrição</label>
-            </div>
-          </div>
-        </form>
+      <div class="input-field">
+        <textarea id="descricao" class="materialize-textarea" [(ngModel)]="role.descricao" [ngModelOptions]="{standalone: true}"></textarea>
+        <label for="descricao">Descrição</label>
       </div>
 
       <div class="botao">

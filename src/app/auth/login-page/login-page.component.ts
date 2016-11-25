@@ -13,6 +13,7 @@ export class LoginPageComponent implements OnInit {
   backImage: string;
   user: string;
   password: string;
+  showLoader: boolean = false;
 
   constructor(private userService: UserService, private router: Router) {
     this.backImage = 'assets/img/backs/' + (Math.floor(Math.random() * (6 - 1 + 1)) + 1) + '.jpg';
@@ -22,12 +23,17 @@ export class LoginPageComponent implements OnInit {
 
   goLogin() {
     if (this.user && this.password) {
+      this.showLoader = true;
       this.userService.loginUser({ email: this.user, password: this.password }).subscribe(
         success => {
+          this.showLoader = false;
           this.userService.setLogged({ email: this.user, token: success.token });
           this.router.navigate(['/'])
         },
-        error => console.log(error)
+        error => {
+          this.showLoader = false;
+          console.log(error);
+        }
       );
     }
   }

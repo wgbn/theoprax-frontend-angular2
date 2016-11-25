@@ -14,8 +14,8 @@
       <label for="password">Senha</label>
     </div>
 
-    <!--button class="waves-effect teal btn-flat text-lighten-4">Entrar</button-->
-    <button activeButton="flat" (click)="goLogin()">Entrar</button>
+    <button activeButton="flat" (click)="goLogin()" *ngIf="!showLoader">Entrar</button>
+    <app-loader *ngIf="showLoader"></app-loader>
 
   </div>
 

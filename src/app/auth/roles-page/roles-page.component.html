@@ -12,7 +12,9 @@
             <li><a href="#" noLink (click)="newRoleClick()" class="btn">Nova Regra</a></li>
         </app-barra-titulo>
 
-        <app-loader class="loader" *ngIf="showLoader"></app-loader>
+        <div class="loader" *ngIf="showLoader">
+            <app-loader></app-loader>
+        </div>
 
         <table class="striped bordered" *ngIf="!showLoader">
             <thead>

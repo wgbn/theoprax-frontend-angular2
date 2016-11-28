@@ -1,0 +1,18 @@
+@import '../../../scss/imports';
+
+.alert-component {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 5000;
+    background-color: rgba(255,255,255,.8);
+    
+    @extend %flex-center-center;
+
+    .alerta {
+        width: 90%;
+        max-width: 600px;
+    }
+}

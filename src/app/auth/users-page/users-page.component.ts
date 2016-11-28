@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 
 import { UserService } from '../user.service';
+import { EventEmitterService } from '../../shared/event-emitter.service';
+import { MaterializeAction } from 'angular2-materialize';
 
 @Component({
   selector: 'app-users-page',
@@ -13,7 +15,11 @@ export class UsersPageComponent implements OnInit {
   showLoader: boolean = false;
   users: Array<any> = [];
 
-  constructor(private userService: UserService) { }
+  private userSelected: number;
+
+  constructor(private userService: UserService) {
+    EventEmitterService.get('onDeleteUser').subscribe(data => this.onDeleteConfirm(data));
+  }
 
   ngOnInit() {
     this.loadUsers();
@@ -46,6 +52,35 @@ export class UsersPageComponent implements OnInit {
       this.loadUsers();
       this.showNewUser = false;
     }
+  }
+
+  deleteItem(id) {
+    this.userSelected = id;
+    EventEmitterService.get('confirmService').emit({
+      title: 'Confirmação', 
+      text: 'Tem certeza que deseja excluir este usuário?',
+      action: 'onDeleteUser'
+    });
+  }
+
+  onDeleteConfirm(data) {
+    if (data) {
+      this.userService.deleteUser(this.userSelected).subscribe(
+        success => this.loadUsers(),
+        err => EventEmitterService.get('alertService').emit({
+          title: 'Ooops!', 
+          text: 'Ocorreu um erro ao excluir o usuário. Tente novamente mais tarde.'
+        })
+      );
+    }
+  }
+
+  erro() {
+    this.userService.getError().subscribe(
+      ok => console.info('ok',ok),
+      err => console.info('err',err),
+      () => console.info('done')
+    );
   }
 
 }

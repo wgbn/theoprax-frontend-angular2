@@ -5,6 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { TextMaskModule } from 'angular2-text-mask';
 import { MaterializeModule } from 'angular2-materialize';
 import "materialize-css";
+import './rxjs-operators';
+
+import { UtilsService } from './utils.service';
+import { EventEmitterService } from './event-emitter.service';
 
 import { ActiveButtonDirective } from './directives/active-button.directive';
 import { NotFoundPageComponent } from './not-found-page/not-found-page.component';
@@ -13,9 +17,8 @@ import { NoLinkDirective } from './directives/no-link.directive';
 import { BarraTituloComponent } from './barra-titulo/barra-titulo.component';
 import { LoaderComponent } from './loader/loader.component';
 import { DrawerComponent } from './drawer/drawer.component';
-
-import { UtilsService } from './utils.service';
-import { ItemOptionsComponent } from './item-options/item-options.component';
+import { AlertComponent } from './alert/alert.component';
+import { ConfirmComponent } from './confirm/confirm.component';
 
 @NgModule({
     imports: [
@@ -32,10 +35,12 @@ import { ItemOptionsComponent } from './item-options/item-options.component';
         BarraTituloComponent,
         LoaderComponent,
         DrawerComponent,
-        ItemOptionsComponent
+        AlertComponent,
+        ConfirmComponent
     ],
     providers: [
-        UtilsService
+        UtilsService,
+        EventEmitterService
     ],
     exports: [
         FormsModule,
@@ -44,8 +49,8 @@ import { ItemOptionsComponent } from './item-options/item-options.component';
         NoLinkDirective,
         BarraTituloComponent,
         LoaderComponent,
-        DrawerComponent   ,
-        ItemOptionsComponent     
+        DrawerComponent,
+        AlertComponent
     ]
 })
 export class SharedModule { }

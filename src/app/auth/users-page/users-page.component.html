@@ -12,7 +12,9 @@
             <li><a href="#" noLink (click)="newUserClick()" class="btn">Novo Usuário</a></li>
         </app-barra-titulo>
 
-        <app-loader class="loader" *ngIf="showLoader"></app-loader>
+        <div class="loader" *ngIf="showLoader">
+            <app-loader></app-loader>
+        </div>
         
         <table class="striped bordered" *ngIf="!showLoader">
             <thead>
@@ -31,13 +33,16 @@
                     <td class="regras">
                         <span *ngFor="let role of user.roles">{{role.nome}}</span>
                     </td>
-                    <td>
-                        <app-item-options [item]="user"></app-item-options>
+                    <td class="opcoes-itens">
+                        <!--a href="#" noLink (click)="editItem(user.id)"><i class="material-icons">edit</i></a-->
+                        <a href="#" noLink (click)="deleteItem(user.id)"><i class="material-icons">delete</i></a>
                     </td>
                 </tr>
             </tbody>
         </table>
     </div>
+
+    <button type="button" (click)="erro()">ver erro</button>
 </div>
 
 <app-drawer title="Novo Usuário" width="400px" [showDrawer]="showNewUser" (drawerResult)="onDrawerResult($event)">

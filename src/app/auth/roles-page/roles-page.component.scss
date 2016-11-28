@@ -9,7 +9,8 @@
         padding: 0;
 
         .loader {
-            margin-top: 2em;
+            @extend %flex-center-center;
+            height: 80vh;
         }
 
         table {

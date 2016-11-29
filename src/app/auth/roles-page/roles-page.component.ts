@@ -23,11 +23,11 @@ export class RolesPageComponent implements OnInit {
     this.roleService.getRoles().subscribe(
       result => {
         this.showLoader = false;
-        this.roles = result.roles;
+        this.roles = result.body.roles;
       },
       err => {
         this.showLoader = false;
-        console.log(err);
+        //console.log(err);
       }
     );
   }

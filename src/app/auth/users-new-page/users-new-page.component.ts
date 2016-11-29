@@ -26,8 +26,8 @@ export class UsersNewPageComponent implements OnInit {
 
   ngOnInit() {
     this.roleService.getRoles().subscribe(
-      result => this.roles = result.roles,
-      err => console.log('deu erro', err)
+      result => this.roles = result.body.roles,
+      //err => console.log('deu erro', err)
     );
   }
 
@@ -47,7 +47,7 @@ export class UsersNewPageComponent implements OnInit {
           }
         },
         err => {
-          console.log(err);
+          //console.log(err);
           this.showLoader = false;
         }
       );

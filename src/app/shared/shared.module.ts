@@ -9,6 +9,7 @@ import './rxjs-operators';
 
 import { UtilsService } from './utils.service';
 import { EventEmitterService } from './event-emitter.service';
+import { HttpStatusService } from './http-status.service';
 
 import { ActiveButtonDirective } from './directives/active-button.directive';
 import { NotFoundPageComponent } from './not-found-page/not-found-page.component';
@@ -40,7 +41,8 @@ import { ConfirmComponent } from './confirm/confirm.component';
     ],
     providers: [
         UtilsService,
-        EventEmitterService
+        EventEmitterService,
+        HttpStatusService
     ],
     exports: [
         FormsModule,

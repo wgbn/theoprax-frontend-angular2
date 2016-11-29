@@ -27,7 +27,7 @@ export class LoginPageComponent implements OnInit {
       this.userService.loginUser({ email: this.user, password: this.password }).subscribe(
         success => {
           this.showLoader = false;
-          this.userService.setLogged({ email: this.user, token: success.token });
+          this.userService.setLogged({ email: this.user, token: success.body.token });
           this.router.navigate(['/'])
         },
         error => {

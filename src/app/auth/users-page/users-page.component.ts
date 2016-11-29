@@ -30,11 +30,11 @@ export class UsersPageComponent implements OnInit {
     this.userService.getUsers().subscribe(
       result => {
         this.showLoader = false;
-        this.users = result;
+        this.users = result.body;
       },
       err => {
         this.showLoader = false;
-        console.log('err', err);
+        //console.log('err', err);
       }
     );
   }
@@ -64,23 +64,19 @@ export class UsersPageComponent implements OnInit {
   }
 
   onDeleteConfirm(data) {
-    if (data) {
+    if (data && this.userSelected) {
+      this.showLoader = true;
       this.userService.deleteUser(this.userSelected).subscribe(
         success => this.loadUsers(),
-        err => EventEmitterService.get('alertService').emit({
-          title: 'Ooops!', 
-          text: 'Ocorreu um erro ao excluir o usuário. Tente novamente mais tarde.'
-        })
+        err => {
+          this.showLoader = false;
+          EventEmitterService.get('alertService').emit({
+            title: 'Ooops!', 
+            text: 'Ocorreu um erro ao excluir o usuário. Tente novamente mais tarde.'
+          });
+        }
       );
     }
-  }
-
-  erro() {
-    this.userService.getError().subscribe(
-      ok => console.info('ok',ok),
-      err => console.info('err',err),
-      () => console.info('done')
-    );
   }
 
 }

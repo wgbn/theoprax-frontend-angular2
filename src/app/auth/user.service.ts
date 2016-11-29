@@ -1,28 +1,30 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { Http, Response, Headers, RequestOptions } from '@angular/http';
+//import { Http, Response, Headers, RequestOptions } from '@angular/http';
 
 import { Observable } from 'rxjs';
 
 import { UtilsService } from '../shared/utils.service';
+import { HttpStatusService } from '../shared/http-status.service';
 
 @Injectable()
 export class UserService {
 
   private url: string = 'http://api.sgtp.tk/api';
-  private headers: Headers = new Headers();
-  private options: RequestOptions;
+  /*private headers: Headers = new Headers();
+  private options: RequestOptions;*/
 
   constructor(
     private router: Router, 
-    private http: Http,
-    private utils: UtilsService
+    /*private http: Http,*/
+    private utils: UtilsService,
+    private http: HttpStatusService
   ) {
-    let user = sessionStorage.getItem('user');
+    /*let user = sessionStorage.getItem('user');
     let token = user !== null ? JSON.parse(user).token : '';
     this.headers.append('Content-Type', 'application/json');
     this.headers.append('Authorization', 'Bearer ' + token);
-    this.options = new RequestOptions({ headers: this.headers });
+    this.options = new RequestOptions({ headers: this.headers });*/
   }
 
   isLogged() {
@@ -42,12 +44,13 @@ export class UserService {
   }
 
   loginUser(_user): Observable<any> {
-    return this.http.post(this.url + '/auth/login', _user, this.options)
+    /*return this.http.post(this.url + '/auth/login', _user, this.options)
       .map(res => {
         let body = res.json();
         return body || {};
       })
-      .catch(this.handleError);
+      .catch(err => this.handleLoginError(err));*/
+    return this.http.post('/auth/login', _user);
   }
 
   logoutUser() {
@@ -58,68 +61,55 @@ export class UserService {
   saveUser(_user) {
     this.isLogged();
 
-    if (!this.utils.checkExpiresToken())
+    /*if (!this.utils.checkExpiresToken())
       return this.http.post(this.url + '/user', _user, this.options)
         .map(res => {
           return res || {};
         })
-        .catch(this.handleError);
+        .catch(err => this.handleError(err));
     else
       return new Observable(observer => {
         observer.error('token expired');
-      });
+      });*/
+    return this.http.post('/user', _user, true);
   }
 
   getUsers() {
     this.isLogged();
 
-    if (!this.utils.checkExpiresToken())
+    /*if (!this.utils.checkExpiresToken())
       return this.http.get(this.url + '/user', this.options)
         .map( (success: Response) => {console.log(success);
           let body = success.json();
           return body || [];
         })
-        .catch(this.handleError);
+        .catch(err => this.handleError(err));
     else
       return new Observable(observer => {
         observer.error('token expired');
-      });
+      });*/
+    return this.http.get('/user', true);
   }
 
   deleteUser(id) {
-    return this.http.delete(this.url + '/user/' + id, this.options)
+    /*return this.http.delete(this.url + '/user/' + id, this.options)
       .map( (success: Response) => {
         let body = success.status == 200 ? success.json() : {status: success.status, statusText: success.statusText};
         return body || false;
       })
-      .catch(this.handleError);
+      .catch(err => this.handleError(err));*/
+    return this.http.delete('/user/' + id, true);
   }
 
-  private handleError(error: Response | any) {
+  /*private handleError(error: Response | any) {
+    this.hs.checkStatus(error);
+    return this.handleLoginError(error);
+  }
+
+  private handleLoginError(error: Response | any) {
     let errMsg = (error.message) ? error.message : error.status ? `${error.status} - ${error.statusText}` : 'Server error';
     let errObj = { error: errMsg, status: error.status ? error.status : 0, statusText: error.statusText ? error.statusText : ''};
     return Observable.throw(errObj);
-  }
-
-  getError() {
-    return this.http.get(this.url + '/erro', this.options)
-      .map(res => res.json())
-      .catch(res => {
-        // The error callback (second parameter) is called
-        //return Observable.throw(res.json());
-        // The success callback (first parameter) is called
-        return Observable.of(res);
-      });
-      /*.map( (success: Response) => {
-        let body = success.json();
-        return body || {};
-      })
-      .catch(err => this.errTeste(err) );*/
-  }
-
-  private errTeste(error: Response | any) {
-    console.log('errTeste', error);
-    return Observable.throw(error);
-  }
+  }*/
 
 }

@@ -1,0 +1,49 @@
+<div class="company-list-componet">
+
+  <div class="loader" *ngIf="showLoader">
+    <app-loader></app-loader>
+  </div>
+
+  <div class="company-content" *ngIf="!showLoader">
+
+    <div class="botoes">
+
+      <div class="input-field col-input">
+        <input id="search" type="text" class="validate">
+        <label for="search">Busrcar</label>
+      </div>
+
+      <a class="waves-effect waves-light btn col-button" noLink (click)="newCompanyClick()">
+        <i class="material-icons left">add_circle</i>Empresa
+      </a>
+    </div>
+
+    <table class="bordered striped">
+      <thead>
+        <tr>
+          <th data-field="id">Empresa</th>
+          <th data-field="name">Cidade/Uf</th>
+          <th data-field="price">Contatos</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let company of companies">
+          <td>{{company.nome}}</td>
+          <td>{{company.cidade}}/{{company.uf}}</td>
+          <td>
+            <span *ngFor="let contact of company.contacts">{{contact.nome}}</span>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
+
+<app-drawer title="Nova Empresa" width="600px" [showDrawer]="showNewCompany" (drawerResult)="onDrawerResult($event)">
+    cadastrar empresa
+</app-drawer>

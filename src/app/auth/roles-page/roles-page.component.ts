@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { RoleService } from '../role.service';
 
+import { Role } from '../auth.models';
+
 @Component({
   selector: 'app-roles-page',
   templateUrl: './roles-page.component.html',
@@ -14,11 +16,11 @@ export class RolesPageComponent implements OnInit {
 
   constructor(private roleService: RoleService) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.loadRoles();
   }
 
-  private loadRoles() {
+  private loadRoles(): void {
     this.showLoader = true;
     this.roleService.getRoles().subscribe(
       result => {
@@ -32,15 +34,15 @@ export class RolesPageComponent implements OnInit {
     );
   }
 
-  newRoleClick() {
+  newRoleClick(): void {
     this.showNewRole = true;
   }
 
-  onDrawerResult(e) {
+  onDrawerResult(e): void {
     this.showNewRole = e;
   }
 
-  onNewRoleResult(e) {
+  onNewRoleResult(e): void {
     if (e) {
       this.loadRoles();
       this.showNewRole = false;

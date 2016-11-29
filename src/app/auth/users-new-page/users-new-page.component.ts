@@ -24,14 +24,14 @@ export class UsersNewPageComponent implements OnInit {
     //private router: Router
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.roleService.getRoles().subscribe(
       result => this.roles = result.body.roles,
       //err => console.log('deu erro', err)
     );
   }
 
-  saveUser() {
+  saveUser(): void {
     if (this.user.nome && this.user.password && this.user.email && this.userRoles.length) {
       this.showLoader = true;
 

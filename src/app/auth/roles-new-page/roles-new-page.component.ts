@@ -19,9 +19,9 @@ export class RolesNewPageComponent implements OnInit {
     //private router: Router
   ) { }
 
-  ngOnInit() { }
+  ngOnInit(): void { }
 
-  saveRole() {
+  saveRole(): void {
     if (this.role.nome && this.role.descricao) {
       this.roleService.saveRole({ nome: this.role.nome, descricao: this.role.descricao }).subscribe(
         success => {

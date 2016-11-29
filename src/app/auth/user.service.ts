@@ -1,33 +1,22 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-//import { Http, Response, Headers, RequestOptions } from '@angular/http';
 
 import { Observable } from 'rxjs';
 
 import { UtilsService } from '../shared/utils.service';
 import { HttpStatusService } from '../shared/http-status.service';
+import { User } from './auth.models';
 
 @Injectable()
 export class UserService {
 
-  private url: string = 'http://api.sgtp.tk/api';
-  /*private headers: Headers = new Headers();
-  private options: RequestOptions;*/
-
   constructor(
-    private router: Router, 
-    /*private http: Http,*/
+    private router: Router,
     private utils: UtilsService,
     private http: HttpStatusService
-  ) {
-    /*let user = sessionStorage.getItem('user');
-    let token = user !== null ? JSON.parse(user).token : '';
-    this.headers.append('Content-Type', 'application/json');
-    this.headers.append('Authorization', 'Bearer ' + token);
-    this.options = new RequestOptions({ headers: this.headers });*/
-  }
+  ) {}
 
-  isLogged() {
+  isLogged(): any {
     let user = sessionStorage.getItem('user');
 
     setTimeout(() => {
@@ -38,78 +27,32 @@ export class UserService {
     return user !== null;
   }
 
-  setLogged(_user) {
-    _user.timestamp = moment().valueOf();
-    sessionStorage.setItem('user', JSON.stringify(_user));
+  setLogged(result: any): void {
+    result.timestamp = moment().valueOf();
+    sessionStorage.setItem('user', JSON.stringify(result));
   }
 
   loginUser(_user): Observable<any> {
-    /*return this.http.post(this.url + '/auth/login', _user, this.options)
-      .map(res => {
-        let body = res.json();
-        return body || {};
-      })
-      .catch(err => this.handleLoginError(err));*/
     return this.http.post('/auth/login', _user);
   }
 
-  logoutUser() {
+  logoutUser(): void {
     sessionStorage.clear();
     this.router.navigate(['login']);
   }
 
-  saveUser(_user) {
+  saveUser(_user): Observable<any> {
     this.isLogged();
-
-    /*if (!this.utils.checkExpiresToken())
-      return this.http.post(this.url + '/user', _user, this.options)
-        .map(res => {
-          return res || {};
-        })
-        .catch(err => this.handleError(err));
-    else
-      return new Observable(observer => {
-        observer.error('token expired');
-      });*/
     return this.http.post('/user', _user, true);
   }
 
-  getUsers() {
+  getUsers(): Observable<any> {
     this.isLogged();
-
-    /*if (!this.utils.checkExpiresToken())
-      return this.http.get(this.url + '/user', this.options)
-        .map( (success: Response) => {console.log(success);
-          let body = success.json();
-          return body || [];
-        })
-        .catch(err => this.handleError(err));
-    else
-      return new Observable(observer => {
-        observer.error('token expired');
-      });*/
     return this.http.get('/user', true);
   }
 
-  deleteUser(id) {
-    /*return this.http.delete(this.url + '/user/' + id, this.options)
-      .map( (success: Response) => {
-        let body = success.status == 200 ? success.json() : {status: success.status, statusText: success.statusText};
-        return body || false;
-      })
-      .catch(err => this.handleError(err));*/
+  deleteUser(id): Observable<any> {
     return this.http.delete('/user/' + id, true);
   }
-
-  /*private handleError(error: Response | any) {
-    this.hs.checkStatus(error);
-    return this.handleLoginError(error);
-  }
-
-  private handleLoginError(error: Response | any) {
-    let errMsg = (error.message) ? error.message : error.status ? `${error.status} - ${error.statusText}` : 'Server error';
-    let errObj = { error: errMsg, status: error.status ? error.status : 0, statusText: error.statusText ? error.statusText : ''};
-    return Observable.throw(errObj);
-  }*/
 
 }

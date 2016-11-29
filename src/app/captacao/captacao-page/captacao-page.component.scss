@@ -1,0 +1,25 @@
+@import '../../../scss/imports';
+
+.captacao-page-component {
+    height: 100vh;
+    overflow: auto;
+
+    .captacao-content {
+        margin-top: 64px;
+        padding: 0;
+
+        .loader {
+            @extend %flex-center-center;
+            height: 80vh;
+        }
+
+        .abas {
+            @extend %flex-center-center;
+            @include justify-content(space-around);
+        }
+
+        .area-tab {
+            margin-top: 1em;
+        }
+    }
+}

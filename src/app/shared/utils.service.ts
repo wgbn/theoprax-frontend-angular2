@@ -11,4 +11,15 @@ export class UtilsService {
     return timestamp.valueOf() < moment().valueOf();
   }
 
+  static checkAccessRole(role: string): boolean {
+    let roles = JSON.parse(sessionStorage.getItem('user')).user.roles;
+    let result: boolean = false;
+
+    roles.forEach(r => {
+      if (r.nome == role) result = true;
+    });
+
+    return result;
+  }
+
 }

@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 
 import { TextMaskModule } from 'angular2-text-mask';
 import { MaterializeModule } from 'angular2-materialize';
-import "materialize-css";
 import './rxjs-operators';
 
 import { UtilsService } from './utils.service';
@@ -20,6 +19,7 @@ import { LoaderComponent } from './loader/loader.component';
 import { DrawerComponent } from './drawer/drawer.component';
 import { AlertComponent } from './alert/alert.component';
 import { ConfirmComponent } from './confirm/confirm.component';
+import { CheckRoleDirective } from './directives/check-role.directive';
 
 @NgModule({
     imports: [
@@ -37,7 +37,8 @@ import { ConfirmComponent } from './confirm/confirm.component';
         LoaderComponent,
         DrawerComponent,
         AlertComponent,
-        ConfirmComponent
+        ConfirmComponent,
+        CheckRoleDirective
     ],
     providers: [
         UtilsService,
@@ -52,7 +53,8 @@ import { ConfirmComponent } from './confirm/confirm.component';
         BarraTituloComponent,
         LoaderComponent,
         DrawerComponent,
-        AlertComponent
+        AlertComponent,
+        CheckRoleDirective
     ]
 })
 export class SharedModule { }

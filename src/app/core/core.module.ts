@@ -5,6 +5,8 @@ import { HttpModule, JsonpModule } from '@angular/http';
 
 import { AuthModule } from '../auth/auth.module';
 import { SharedModule } from '../shared/shared.module';
+import { CaptacaoModule } from '../captacao/captacao.module';
+
 import { AuthGuard } from '../auth/auth.guard';
 import { throwIfAlreadyLoaded } from './module-import-guard';
 import { DashboardPageComponent } from './dashboard-page/dashboard-page.component';
@@ -17,6 +19,7 @@ import { DashboardPageComponent } from './dashboard-page/dashboard-page.componen
         JsonpModule,
         AuthModule,
         SharedModule,
+        CaptacaoModule
     ],
     exports: [
         /* components compartilhados */

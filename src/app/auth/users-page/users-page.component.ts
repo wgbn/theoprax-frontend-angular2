@@ -21,11 +21,11 @@ export class UsersPageComponent implements OnInit {
     EventEmitterService.get('onDeleteUser').subscribe(data => this.onDeleteConfirm(data));
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.loadUsers();
   }
 
-  loadUsers() {
+  loadUsers(): void {
     this.showLoader = true;
     this.userService.getUsers().subscribe(
       result => {
@@ -39,22 +39,22 @@ export class UsersPageComponent implements OnInit {
     );
   }
 
-  newUserClick() {
+  newUserClick(): void {
     this.showNewUser = true;
   }
 
-  onDrawerResult(e) {
+  onDrawerResult(e: boolean): void {
     this.showNewUser = e;
   }
 
-  onNewUserResult(e) {
+  onNewUserResult(e: boolean): void {
     if (e) {
       this.loadUsers();
       this.showNewUser = false;
     }
   }
 
-  deleteItem(id) {
+  deleteItem(id: number):void {
     this.userSelected = id;
     EventEmitterService.get('confirmService').emit({
       title: 'Confirmação', 
@@ -63,7 +63,7 @@ export class UsersPageComponent implements OnInit {
     });
   }
 
-  onDeleteConfirm(data) {
+  onDeleteConfirm(data: any): void {
     if (data && this.userSelected) {
       this.showLoader = true;
       this.userService.deleteUser(this.userSelected).subscribe(

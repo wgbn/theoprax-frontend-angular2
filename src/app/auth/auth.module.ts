@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { MaterializeModule } from 'angular2-materialize';
-import "materialize-css";
 
 import { SharedModule } from '../shared/shared.module';
 import { AuthGuard } from './auth.guard';

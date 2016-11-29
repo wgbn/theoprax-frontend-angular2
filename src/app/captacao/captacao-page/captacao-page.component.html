@@ -1,0 +1,43 @@
+<div class="captacao-page-component">
+
+    <app-layout></app-layout>
+
+    <div class="captacao-content">
+
+        <app-barra-titulo title="Módulo de Captação">
+            <!--li><a href="#" noLink (click)="newRoleClick()" class="btn">Nova Regra</a></li-->
+        </app-barra-titulo>
+
+        <div class="loader" *ngIf="showLoader">
+            <app-loader></app-loader>
+        </div>
+
+        <div class="row" materialize="tabs">
+            <div class="col s12 indigo lighten-5">
+                <ul class="tabs indigo lighten-5 abas">
+                    <li class="tab col s3"><a href="#projetos" class="active">Projetos</a></li>
+                    <li class="tab col s3"><a href="#empresas">Empresas</a></li>
+                    <li class="tab col s3"><a href="#prospeccao">Prospecção</a></li>
+                </ul>
+            </div>
+
+            <div id="projetos" class="col s12 area-tab">
+                <app-projetos-list></app-projetos-list>
+            </div>
+
+            <div id="empresas" class="col s12 area-tab">
+                <app-company-list></app-company-list>
+            </div>
+
+            <div id="prospeccao" class="col s12 area-tab">
+                <app-prospeccao-list></app-prospeccao-list>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!--app-drawer title="Nova Regra" width="400px" [showDrawer]="showNewRole" (drawerResult)="onDrawerResult($event)">
+    <app-roles-new-page (newRoleResult)="onNewRoleResult($event)"></app-roles-new-page>
+</app-drawer-->

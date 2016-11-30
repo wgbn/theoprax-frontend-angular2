@@ -1,26 +1,51 @@
 <div class="roles-new-page-component">
 
-  <!--app-layout></app-layout-->
-
   <div class="roles-new-page-content">
-
-    <!--app-barra-titulo title="Nova Regra"></app-barra-titulo-->
 
     <div class="form-role">
 
-      <div class="input-field">
-        <input id="nome" type="text" class="validate" [(ngModel)]="role.nome" [ngModelOptions]="{standalone: true}">
-        <label for="nome">Nome</label>
-      </div>
+        <div class="step-one" *ngif="showRoleForm">
+            <div class="input-field">
+                <input id="nome" type="text" class="validate" [(ngModel)]="role.nome" [ngModelOptions]="{standalone: true}">
+                <label for="nome">Nome</label>
+            </div>
 
-      <div class="input-field">
-        <textarea id="descricao" class="materialize-textarea" [(ngModel)]="role.descricao" [ngModelOptions]="{standalone: true}"></textarea>
-        <label for="descricao">Descrição</label>
-      </div>
+            <div class="input-field">
+                <textarea id="descricao" class="materialize-textarea" [(ngModel)]="role.descricao" [ngModelOptions]="{standalone: true}"></textarea>
+                <label for="descricao">Descrição</label>
+            </div>
 
-      <div class="botao">
-        <button activeButton="flat" (click)="saveRole()">Salvar</button>
-      </div>
+            <div class="botao">
+                <button activeButton="flat" (click)="continueClick()">Salvar</button>
+            </div>
+        </div>
+
+        <div class="step-two" *ngif="!showRoleForm">
+            <table class="striped">
+                <thead>
+                    <tr>
+                        <th data-field="regra">Acessos para esta regra</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                <tr *ngFor="let access of accesses" materialize>
+                    <td>
+                        <input type="checkbox" class="filled-in" id="{{access.nome}}" (click)="roleClick(access.id)">
+                        <label [attr.for]="access.nome">{{access.nome}}</label>
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+            <div class="botao" *ngIf="!showLoader">
+                <button activeButton="flat" (click)="saveRole()">Concluir Cadastro</button>
+            </div>
+
+            <app-loader *ngIf="showLoader"></app-loader>
+        </div>
 
     </div>
 

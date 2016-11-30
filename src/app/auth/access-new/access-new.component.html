@@ -1,0 +1,26 @@
+<div class="access-new-component">
+
+    <div class="access-content">
+
+        <div class="form-access">
+
+            <div class="input-field">
+                <input id="nome" type="text" class="validate" [(ngModel)]="access.nome" [ngModelOptions]="{standalone: true}">
+                <label for="nome">Nome</label>
+            </div>
+
+            <div class="input-field">
+                <textarea id="descricao" class="materialize-textarea" [(ngModel)]="access.descricao" [ngModelOptions]="{standalone: true}"></textarea>
+                <label for="descricao">Descrição</label>
+            </div>
+
+            <div class="botao" *ngIf="!showLoader">
+                <button activeButton="flat" (click)="saveAccess()">Salvar</button>
+            </div>
+
+            <app-loader *ngIf="showLoader"></app-loader>
+
+        </div>
+
+    </div>
+</div>

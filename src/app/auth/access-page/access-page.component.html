@@ -1,0 +1,40 @@
+<div class="access-page-component">
+
+    <app-layout></app-layout>
+
+    <div class="access-content">
+
+        <app-barra-titulo title="Gerenciamento de Acessos">
+            <li><a href="#" noLink (click)="newAccessClick()" class="btn">Novo Acesso</a></li>
+        </app-barra-titulo>
+
+        <div class="loader" *ngIf="showLoader">
+            <app-loader></app-loader>
+        </div>
+
+        <table class="striped bordered" *ngIf="!showLoader">
+            <thead>
+            <tr>
+                <th data-field="nome" class="nome">Acesso</th>
+                <th data-field="desc" class="desc">Descrição</th>
+                <th data-field="opcoes" class="opcoes">&nbsp;</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr *ngFor="let access of accesses">
+                <td>{{access.nome}}</td>
+                <td>{{access.descricao}}</td>
+                <td class="opcoes-itens">
+                    <a href="#" noLink (click)="deleteItem(access.id)"><i class="material-icons">delete</i></a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<app-drawer title="Novo Acesso" width="400px" [showDrawer]="showNewAccess" (drawerResult)="onDrawerResult($event)">
+    <app-access-new (newAccessResult)="onNewAccessResult($event)"></app-access-new>
+</app-drawer>

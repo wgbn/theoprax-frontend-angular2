@@ -1,0 +1,49 @@
+@import '../../../scss/imports';
+
+.access-page-component {
+    height: 100vh;
+    overflow: auto;
+
+    .access-content {
+        margin-top: 64px;
+        padding: 0;
+
+        .loader {
+            @extend %flex-center-center;
+            height: 80vh;
+        }
+
+        table {
+            max-width: 960px;
+            margin: 1em auto;
+
+            .nome {
+                width: 25%;
+            }
+            .desc {
+                width: 65%;
+            }
+            .opcoes {
+                width: 10%;
+            }
+            .opcoes-itens {
+                text-align: right;
+
+                a {
+                    //@extend %flex-center-center;
+                    //width: 100%;
+                    display: inline-block;
+                    padding: .3em;
+                    color: #999;
+                    i {
+                        //margin-right: .5em;
+                        font-size: 1.2em;
+                    }
+                }
+                a:hover {
+                    background-color: #f2f2f2;
+                }
+            }
+        }
+    }
+}

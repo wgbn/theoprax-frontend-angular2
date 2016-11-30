@@ -40,7 +40,7 @@ export class UsersNewPageComponent implements OnInit {
     }
   }
 
-  saveUser(): void {console.log(this.userRoles);
+  saveUser(): void {
     if (this.user.nome && this.user.password && this.user.email && this.userRoles.length) {
       this.showLoader = true;
 

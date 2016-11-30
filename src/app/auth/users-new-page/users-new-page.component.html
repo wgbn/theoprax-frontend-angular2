@@ -8,33 +8,61 @@
 
     <div class="form-user">
 
-      <div class="input-field">
-        <input id="nome" type="text" class="validate" [(ngModel)]="user.nome" [ngModelOptions]="{standalone: true}" required>
-        <label for="nome" data-error="obrigatório">Nome</label>
+      <div class="step-one" *ngIf="showUserForm">
+        <div class="input-field">
+          <input id="nome" type="text" class="validate" [(ngModel)]="user.nome" [ngModelOptions]="{standalone: true}" required>
+          <label for="nome" data-error="obrigatório">Nome</label>
+        </div>
+
+        <div class="input-field">
+          <input id="email" type="email" class="validate" [(ngModel)]="user.email" [ngModelOptions]="{standalone: true}" required>
+          <label for="email" data-error="obrigatório">E-mail</label>
+        </div>
+
+        <div class="input-field">
+          <input id="pass" type="text" class="validate" [(ngModel)]="user.password" [ngModelOptions]="{standalone: true}" required>
+          <label for="pass" data-error="obrigatório">Senha</label>
+        </div>
+
+        <!--div class="input-field col s12">
+          <select materialize="material_select" [materializeSelectOptions]="roles" multiple [(ngModel)]="userRoles">
+            <option *ngFor="let role of roles" [value]="role.id">{{role.nome}}</option>
+          </select>
+          <label>Permissões de acesso</label>
+        </div-->
+
+        <div class="botao">
+          <button activeButton="flat" (click)="showRoles()">Continuar</button>
+        </div>
       </div>
 
-      <div class="input-field">
-        <input id="email" type="email" class="validate" [(ngModel)]="user.email" [ngModelOptions]="{standalone: true}" required>
-        <label for="email" data-error="obrigatório">E-mail</label>
-      </div>
+      <div class="step-two" *ngIf="!showUserForm">
 
-      <div class="input-field">
-        <input id="pass" type="text" class="validate" [(ngModel)]="user.password" [ngModelOptions]="{standalone: true}" required>
-        <label for="pass" data-error="obrigatório">Senha</label>
-      </div>
+        <table class="striped">
+          <thead>
+            <tr>
+              <th data-field="regra">Regras para este usuário</th>
+            </tr>
+          </thead>
 
-      <div class="input-field col s12">
-        <select materialize="material_select" [materializeSelectOptions]="roles" multiple [(ngModel)]="userRoles">
-          <option *ngFor="let role of roles" [value]="role.id">{{role.nome}}</option>
-        </select>
-        <label>Permissões de acesso</label>
-      </div>
+          <tbody>
 
-      <div class="botao" *ngIf="!showLoader">
-        <button activeButton="flat" (click)="saveUser()">Salvar</button>
-      </div>
+            <tr *ngFor="let role of roles" materialize>
+              <td>
+                <input type="checkbox" class="filled-in" id="{{role.nome}}" (click)="roleClick(role.id)">
+                <label [attr.for]="role.nome">{{role.nome}}</label>
+              </td>
+            </tr>
 
-      <app-loader *ngIf="showLoader"></app-loader>
+          </tbody>
+        </table>
+
+        <div class="botao" *ngIf="!showLoader">
+          <button activeButton="flat" (click)="saveUser()">Concluir Cadastro</button>
+        </div>
+
+        <app-loader *ngIf="showLoader"></app-loader>
+      </div>
 
     </div>
 

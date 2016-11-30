@@ -1,8 +1,8 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
-//import { Router } from '@angular/router';
 
 import { UserService } from '../user.service';
 import { RoleService } from '../role.service';
+import { EventEmitterService } from '../../shared/event-emitter.service';
 
 @Component({
   selector: 'app-users-new-page',
@@ -13,8 +13,9 @@ export class UsersNewPageComponent implements OnInit {
 
   user: any = {};
   roles: Array<any> = [];
-  userRoles: Array<number> = [];
+  userRoles: Array<any> = [];
   showLoader: boolean = false;
+  showUserForm: boolean = true;
 
   @Output() newUserResult: EventEmitter<any> = new EventEmitter<any>();
 
@@ -31,7 +32,15 @@ export class UsersNewPageComponent implements OnInit {
     );
   }
 
-  saveUser(): void {
+  roleClick(id: number): void {
+    if (this.userRoles.indexOf(id) == -1) {
+      this.userRoles.push(id);
+    } else {
+      this.userRoles.splice(this.userRoles.indexOf(id), 1);
+    }
+  }
+
+  saveUser(): void {console.log(this.userRoles);
     if (this.user.nome && this.user.password && this.user.email && this.userRoles.length) {
       this.showLoader = true;
 
@@ -51,6 +60,17 @@ export class UsersNewPageComponent implements OnInit {
           this.showLoader = false;
         }
       );
+    }
+  }
+
+  showRoles() {
+    if (this.user.nome && this.user.password && this.user.email) {
+      this.showUserForm = false;
+    } else {
+      EventEmitterService.get('alertService').emit({
+        title: 'Ooops!',
+        text: 'Você precisa preencher todos os campos.'
+      });
     }
   }
 

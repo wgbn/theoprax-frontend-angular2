@@ -4,8 +4,8 @@
 
     <div class="roles-content">
 
-        <app-barra-titulo title="Gerenciamento de Regras">
-            <li><a href="#" noLink (click)="newRoleClick()" class="btn">Nova Regra</a></li>
+        <app-barra-titulo title="Gerenciamento de Papéis">
+            <li><a href="#" noLink (click)="newRoleClick()" class="btn">Novo Papel</a></li>
         </app-barra-titulo>
 
         <div class="loader" *ngIf="showLoader">
@@ -15,7 +15,7 @@
         <table class="striped bordered" *ngIf="!showLoader">
             <thead>
                 <tr>
-                    <th data-field="nome" class="regra">Regra</th>
+                    <th data-field="nome" class="regra">Papel</th>
                     <th data-field="descricao" class="descricao">Descrição</th>
                 </tr>
             </thead>
@@ -31,6 +31,6 @@
 
 </div>
 
-<app-drawer title="Nova Regra" width="400px" [showDrawer]="showNewRole" (drawerResult)="onDrawerResult($event)">
+<app-drawer title="Novo Papel" width="400px" [showDrawer]="showNewRole" (drawerResult)="onDrawerResult($event)">
     <app-roles-new-page (newRoleResult)="onNewRoleResult($event)"></app-roles-new-page>
 </app-drawer>

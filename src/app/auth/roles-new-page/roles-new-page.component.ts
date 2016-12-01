@@ -12,7 +12,9 @@ export class RolesNewPageComponent implements OnInit {
 
     role: any = {};
     accesses: Array<any> = [];
+    roleAccesses: Array<any> = [];
     showRoleForm: boolean = true;
+    showLoader: boolean = false;
 
     @Output() newRoleResult: EventEmitter<any> = new EventEmitter<any>();
 
@@ -21,17 +23,32 @@ export class RolesNewPageComponent implements OnInit {
     ngOnInit(): void { }
 
     saveRole(): void {
-        if (this.role.nome && this.role.descricao) {
-            this.roleService.saveRole({nome: this.role.nome, descricao: this.role.descricao}).subscribe(
+        if (this.role.nome && this.role.descricao && this.roleAccesses.length > 0) {
+            this.showLoader = true;
+
+            this.role.accesses = this.roleAccesses;
+
+            this.roleService.saveRole(this.role).subscribe(
                 success => {
+                    this.showLoader = false;
                     if (success.status == 201) {
-                        //this.router.navigate(['/roles']);
                         this.role = {};
                         this.newRoleResult.emit(true);
                     }
                 },
-                err => console.log(err)
+                err => {
+                    this.showLoader = false;
+                    console.log(err);
+                }
             );
+        }
+    }
+
+    accessClick(id: number): void {
+        if (this.roleAccesses.indexOf(id) == -1) {
+            this.roleAccesses.push(id);
+        } else {
+            this.roleAccesses.splice(this.roleAccesses.indexOf(id), 1);
         }
     }
 

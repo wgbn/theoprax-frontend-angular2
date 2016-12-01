@@ -4,7 +4,7 @@
 
     <div class="form-role">
 
-        <div class="step-one" *ngif="showRoleForm">
+        <div class="step-one" *ngIf="showRoleForm">
             <div class="input-field">
                 <input id="nome" type="text" class="validate" [(ngModel)]="role.nome" [ngModelOptions]="{standalone: true}">
                 <label for="nome">Nome</label>
@@ -16,15 +16,15 @@
             </div>
 
             <div class="botao">
-                <button activeButton="flat" (click)="continueClick()">Salvar</button>
+                <button activeButton="flat" (click)="continueClick()">Continuar</button>
             </div>
         </div>
 
-        <div class="step-two" *ngif="!showRoleForm">
+        <div class="step-two" *ngIf="!showRoleForm">
             <table class="striped">
                 <thead>
                     <tr>
-                        <th data-field="regra">Acessos para esta regra</th>
+                        <th data-field="regra">Acessos para esta papel</th>
                     </tr>
                 </thead>
 
@@ -32,7 +32,7 @@
 
                 <tr *ngFor="let access of accesses" materialize>
                     <td>
-                        <input type="checkbox" class="filled-in" id="{{access.nome}}" (click)="roleClick(access.id)">
+                        <input type="checkbox" class="filled-in" id="{{access.nome}}" (click)="accessClick(access.id)">
                         <label [attr.for]="access.nome">{{access.nome}}</label>
                     </td>
                 </tr>

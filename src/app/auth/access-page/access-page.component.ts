@@ -28,7 +28,7 @@ export class AccessPageComponent implements OnInit {
         this.accessService.getAccessses().subscribe(
             success => {
                 this.showLoader = false;
-                this.accesses = success.body;
+                this.accesses = success.body.accesses;
             },
             err => {
                 this.showLoader = false;
@@ -70,7 +70,8 @@ export class AccessPageComponent implements OnInit {
         this.showNewAccess = e;
     }
 
-    onNewAccessResult(e: any): void {
+    onNewAccessResult(e: boolean): void {
+        this.showNewAccess = false;
         this.loadAccesses();
     }
 

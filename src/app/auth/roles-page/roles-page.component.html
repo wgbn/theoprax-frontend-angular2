@@ -17,6 +17,7 @@
                 <tr>
                     <th data-field="nome" class="regra">Papel</th>
                     <th data-field="descricao" class="descricao">Descrição</th>
+                    <th>&nbsp;</th>
                 </tr>
             </thead>
 
@@ -24,6 +25,9 @@
                 <tr *ngFor="let role of roles">
                     <td>{{role.nome}}</td>
                     <td>{{role.descricao}}</td>
+                    <td class="opcoes-itens">
+                        <a href="#" noLink (click)="deleteRole(role.id)"><i class="material-icons">delete</i></a>
+                    </td>
                 </tr>
             </tbody>
         </table>

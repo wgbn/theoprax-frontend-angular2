@@ -23,6 +23,22 @@
             .descricao {
                 width: 70%;
             }
+
+            .opcoes-itens {
+                text-align: right;
+
+                a {
+                    display: inline-block;
+                    padding: .3em;
+                    color: #999;
+                    i {
+                        font-size: 1.2em;
+                    }
+                }
+                a:hover {
+                    background-color: #f2f2f2;
+                }
+            }
         }
     }
 }

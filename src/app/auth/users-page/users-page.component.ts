@@ -1,6 +1,8 @@
 import {Component, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
 
 import {UserService} from '../user.service';
+import {UtilsService} from '../../shared/utils.service';
 import {EventEmitterService} from '../../shared/event-emitter.service';
 
 @Component({
@@ -16,12 +18,15 @@ export class UsersPageComponent implements OnInit {
 
     private userSelected: number;
 
-    constructor(private userService: UserService) {
+    constructor(private userService: UserService, private router: Router) {
         EventEmitterService.get('onDeleteUser').subscribe(data => this.onDeleteConfirm(data));
     }
 
     ngOnInit(): void {
-        this.loadUsers();
+        if (UtilsService.checkAccessRole('usuarios'))
+            this.loadUsers();
+        else
+            this.router.navigate(['/']);
     }
 
     loadUsers(): void {

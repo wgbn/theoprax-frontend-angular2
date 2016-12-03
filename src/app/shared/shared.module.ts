@@ -20,6 +20,7 @@ import { DrawerComponent } from './drawer/drawer.component';
 import { AlertComponent } from './alert/alert.component';
 import { ConfirmComponent } from './confirm/confirm.component';
 import { CheckRoleDirective } from './directives/check-role.directive';
+import { CheckCreateDirective } from './directives/check-create.directive';
 
 @NgModule({
     imports: [
@@ -38,7 +39,8 @@ import { CheckRoleDirective } from './directives/check-role.directive';
         DrawerComponent,
         AlertComponent,
         ConfirmComponent,
-        CheckRoleDirective
+        CheckRoleDirective,
+        CheckCreateDirective
     ],
     providers: [
         UtilsService,
@@ -54,7 +56,8 @@ import { CheckRoleDirective } from './directives/check-role.directive';
         LoaderComponent,
         DrawerComponent,
         AlertComponent,
-        CheckRoleDirective
+        CheckRoleDirective,
+        CheckCreateDirective
     ]
 })
 export class SharedModule { }

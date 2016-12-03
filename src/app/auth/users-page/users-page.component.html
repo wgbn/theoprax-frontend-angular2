@@ -5,7 +5,7 @@
     <div class="users-content">
 
         <app-barra-titulo title="Gerenciamento de Usuários">
-            <li><a href="#" noLink (click)="newUserClick()" class="btn">Novo Usuário</a></li>
+            <li><a href="#" noLink (click)="newUserClick()" checkCreate="usuarios" class="btn">Novo Usuário</a></li>
         </app-barra-titulo>
 
         <div class="loader" *ngIf="showLoader">
@@ -31,7 +31,7 @@
                     </td>
                     <td class="opcoes-itens">
                         <!--a href="#" noLink (click)="editItem(user.id)"><i class="material-icons">edit</i></a-->
-                        <a href="#" noLink (click)="deleteItem(user.id)"><i class="material-icons">delete</i></a>
+                        <a href="#" noLink (click)="deleteItem(user.id)" checkCreate="usuarios"><i class="material-icons">delete</i></a>
                     </td>
                 </tr>
             </tbody>

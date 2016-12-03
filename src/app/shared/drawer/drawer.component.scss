@@ -30,7 +30,8 @@
     }
 
     .drawer-content {
-        
+        max-height: 85vh;
+        overflow-y: auto;
     }
 
 }

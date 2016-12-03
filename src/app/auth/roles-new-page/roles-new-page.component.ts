@@ -57,6 +57,10 @@ export class RolesNewPageComponent implements OnInit {
                     this.showLoader = false;
                     if (success.status == 201) {
                         this.role = {};
+                        this.roleAccessesId = [];
+                        this.roleAccessesRule = [];
+                        this.loadAccesses();
+                        this.showRoleForm = true;
                         this.newRoleResult.emit(true);
                     }
                 },

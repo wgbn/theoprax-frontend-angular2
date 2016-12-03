@@ -12,11 +12,22 @@ export class UtilsService {
   }
 
   static checkAccessRole(role: string): boolean {
-    let roles = JSON.parse(sessionStorage.getItem('user')).user.roles;
+    let roles = JSON.parse(sessionStorage.getItem('user')).user.papeis;
     let result: boolean = false;
 
     roles.forEach(r => {
-      if (r.nome == role) result = true;
+      if (r.access == role) result = true;
+    });
+
+    return result;
+  }
+
+  static checkCreateRole(role: string): boolean {
+    let roles = JSON.parse(sessionStorage.getItem('user')).user.papeis;
+    let result: boolean = false;
+
+    roles.forEach(r => {
+      if (r.access == role && r.edit == 1) result = true;
     });
 
     return result;

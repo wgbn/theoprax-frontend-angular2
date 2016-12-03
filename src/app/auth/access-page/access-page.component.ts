@@ -1,6 +1,8 @@
 import {Component, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
 
 import { EventEmitterService } from '../../shared/event-emitter.service';
+import {UtilsService} from '../../shared/utils.service';
 import { AccessService } from '../access.service';
 
 @Component({
@@ -15,12 +17,15 @@ export class AccessPageComponent implements OnInit {
     accesses: Array<any> = [];
     accessSelected: number;
 
-    constructor(private accessService: AccessService) {
+    constructor(private accessService: AccessService, private router: Router) {
         EventEmitterService.get('onDeleteAccess').subscribe(data => this.onDeleteConfirm(data));
     }
 
     ngOnInit() {
-        this.loadAccesses();
+        if (UtilsService.checkAccessRole('roles'))
+            this.loadAccesses();
+        else
+            this.router.navigate(['/']);
     }
 
     loadAccesses(): void {

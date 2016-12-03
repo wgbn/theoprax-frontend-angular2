@@ -13,11 +13,8 @@ import { UserService } from './user.service';
 export const AuthRoutes: Routes = [
 	{ path: 'login', component: LoginPageComponent },
 	{ path: 'users', component: UsersPageComponent, canActivate: [AuthGuard] },
-	{ path: 'users/new', component: UsersNewPageComponent, canActivate: [AuthGuard] },
 	{ path: 'roles', component: RolesPageComponent, canActivate: [AuthGuard] },
-	{ path: 'roles/new', component: RolesNewPageComponent, canActivate: [AuthGuard] },
 	{ path: 'access', component: AccessPageComponent, canActivate: [AuthGuard] },
-	{ path: 'access/new', component: AccessNewComponent, canActivate: [AuthGuard] },
 ];
 
 export const AUTH_PROVIDERS = [ AuthGuard, UserService ];

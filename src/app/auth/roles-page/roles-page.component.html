@@ -5,7 +5,7 @@
     <div class="roles-content">
 
         <app-barra-titulo title="Gerenciamento de Papéis">
-            <li><a href="#" noLink (click)="newRoleClick()" class="btn">Novo Papel</a></li>
+            <li><a href="#" noLink (click)="newRoleClick()" class="btn" checkCreate="roles">Novo Papel</a></li>
         </app-barra-titulo>
 
         <div class="loader" *ngIf="showLoader">
@@ -26,7 +26,7 @@
                     <td>{{role.nome}}</td>
                     <td>{{role.descricao}}</td>
                     <td class="opcoes-itens">
-                        <a href="#" noLink (click)="deleteRole(role.id)"><i class="material-icons">delete</i></a>
+                        <a href="#" noLink (click)="deleteRole(role.id)" checkCreate="roles"><i class="material-icons">delete</i></a>
                     </td>
                 </tr>
             </tbody>

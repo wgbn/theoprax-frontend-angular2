@@ -1,6 +1,8 @@
 import {Component, OnInit} from '@angular/core';
-import {RoleService} from '../role.service';
+import {Router} from '@angular/router';
 
+import {RoleService} from '../role.service';
+import {UtilsService} from '../../shared/utils.service';
 import {EventEmitterService} from '../../shared/event-emitter.service';
 
 @Component({
@@ -15,12 +17,15 @@ export class RolesPageComponent implements OnInit {
     showNewRole: boolean = false;
     showLoader: boolean = false;
 
-    constructor(private roleService: RoleService) {
+    constructor(private roleService: RoleService, private router: Router) {
         EventEmitterService.get('onDeleteRole').subscribe( data => this.onDeleteConfirm(data) );
     }
 
     ngOnInit(): void {
-        this.loadRoles();
+        if (UtilsService.checkAccessRole('roles'))
+            this.loadRoles();
+        else
+            this.router.navigate(['/']);
     }
 
     private loadRoles(): void {

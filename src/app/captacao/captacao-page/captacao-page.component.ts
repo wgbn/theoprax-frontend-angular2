@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import {Router} from '@angular/router';
+
+import {UtilsService} from '../../shared/utils.service';
 
 @Component({
   selector: 'app-captacao-page',
@@ -7,8 +10,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class CaptacaoPageComponent implements OnInit {
 
-  constructor() { }
+  constructor(private router: Router) { }
 
-  ngOnInit() { }
+  ngOnInit() {
+    if (!UtilsService.checkAccessRole('empresas') || !UtilsService.checkAccessRole('prospectos'))
+        this.router.navigate(['/']);
+  }
 
 }

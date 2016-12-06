@@ -11,6 +11,7 @@ import { CaptacaoPageComponent } from './captacao-page/captacao-page.component';
 import { ProjetosListComponent } from './projetos-list/projetos-list.component';
 import { CompanyListComponent } from './company-list/company-list.component';
 import { ProspeccaoListComponent } from './prospeccao-list/prospeccao-list.component';
+import { CompanyNewComponent } from './company-new/company-new.component';
 
 @NgModule({
   imports: [
@@ -22,7 +23,8 @@ import { ProspeccaoListComponent } from './prospeccao-list/prospeccao-list.compo
     CaptacaoPageComponent,
     ProjetosListComponent,
     CompanyListComponent,
-    ProspeccaoListComponent
+    ProspeccaoListComponent,
+    CompanyNewComponent
   ],
   providers: [
     CompanyService

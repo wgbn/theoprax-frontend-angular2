@@ -1,0 +1,77 @@
+<div class="company-new-component">
+
+    <div class="company-content">
+
+        <div class="form-company" *ngif="showCompanyForm">
+
+            <div class="input-field">
+                <input id="nome" type="text" class="validate" [(ngModel)]="company.nome" [ngModelOptions]="{standalone: true}">
+                <label for="nome">Nome</label>
+            </div>
+
+            <div class="input-field">
+                <input id="nomeFantasia" type="text" class="validate" [(ngModel)]="company.nome_fantasia" [ngModelOptions]="{standalone: true}">
+                <label for="nomeFantasia">Nome Fantasia</label>
+            </div>
+
+            <div class="input-field">
+                <input id="cnpj" type="text" class="validate" [(ngModel)]="company.cnpj" [ngModelOptions]="{standalone: true}">
+                <label for="cnpj">CNPJ</label>
+            </div>
+
+            <div class="input-field">
+                <input id="endereco" type="text" class="validate" [(ngModel)]="company.endereco" [ngModelOptions]="{standalone: true}">
+                <label for="endereco">Endereço</label>
+            </div>
+
+            <div class="row">
+                <div class="col s9">
+
+                    <div class="input-field">
+                        <input id="cidade" type="text" class="validate" [(ngModel)]="company.cidade" [ngModelOptions]="{standalone: true}">
+                        <label for="cidade">Cidade</label>
+                    </div>
+
+                </div>
+                <div class="col s3">
+
+                    <div class="input-field">
+                        <input id="uf" type="text" class="validate" [(ngModel)]="company.uf" [ngModelOptions]="{standalone: true}">
+                        <label for="uf">UF</label>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input id="atividade" type="text" class="validate" [(ngModel)]="company.atividade" [ngModelOptions]="{standalone: true}">
+                <label for="atividade">Ramo de Atividade</label>
+            </div>
+
+            <div class="input-field">
+                <input id="atuacao" type="text" class="validate" [(ngModel)]="company.atuacao" [ngModelOptions]="{standalone: true}">
+                <label for="atuacao">Área de Atuação</label>
+            </div>
+
+            <div class="input-field">
+                <textarea id="notas" class="materialize-textarea" [(ngModel)]="company.notas" [ngModelOptions]="{standalone: true}"></textarea>
+                <label for="notas">Notas</label>
+            </div>
+
+            <div class="botao" *ngIf="!showLoader">
+                <button activeButton="flat" (click)="saveCompany()">Continuar</button>
+            </div>
+
+            <app-loader *ngIf="showLoader"></app-loader>
+
+        </div>
+
+        <div class="contacts-list" *ngif="!showCompanyForm">
+
+
+
+        </div>
+
+    </div>
+
+</div>

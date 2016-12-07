@@ -2,7 +2,7 @@
 
     <div class="company-content">
 
-        <div class="form-company" *ngif="showCompanyForm">
+        <div class="form-company" *ngIf="showCompanyForm">
 
             <div class="input-field">
                 <input id="nome" type="text" class="validate" [(ngModel)]="company.nome" [ngModelOptions]="{standalone: true}">
@@ -66,9 +66,101 @@
 
         </div>
 
-        <div class="contacts-list" *ngif="!showCompanyForm">
+        <div class="contacts-list" *ngIf="!showCompanyForm">
 
+            <div class="contact-form" *ngIf="showContactForm">
 
+                <h3>Adicionar contato à empresa</h3>
+
+                <div class="input-field">
+                    <input id="contact-nome" type="text" class="validate" [(ngModel)]="contact.nome" [ngModelOptions]="{standalone: true}">
+                    <label for="contact-nome">Nome</label>
+                </div>
+
+                <div class="input-field">
+                    <input id="contact-cargo" type="text" class="validate" [(ngModel)]="contact.cargo" [ngModelOptions]="{standalone: true}">
+                    <label for="contact-cargo">Cargo</label>
+                </div>
+
+                <div class="input-field">
+                    <input id="contact-setor" type="text" class="validate" [(ngModel)]="contact.setor" [ngModelOptions]="{standalone: true}">
+                    <label for="contact-setor">Setor</label>
+                </div>
+
+                <div class="input-field">
+                    <input id="contact-email" type="text" class="validate" [(ngModel)]="contact.email" [ngModelOptions]="{standalone: true}">
+                    <label for="contact-email">E-mail</label>
+                </div>
+
+                <div class="row">
+                    <div class="col s4">
+
+                        <div class="input-field">
+                            <input id="contact-telefone" type="text" class="validate" [(ngModel)]="contact.telefone" [ngModelOptions]="{standalone: true}">
+                            <label for="contact-telefone">Telefone</label>
+                        </div>
+
+                    </div>
+                    <div class="col s4">
+
+                        <div class="input-field">
+                            <input id="contact-celular" type="text" class="validate" [(ngModel)]="contact.celular" [ngModelOptions]="{standalone: true}">
+                            <label for="contact-celular">Celular</label>
+                        </div>
+
+                    </div>
+                    <div class="col s4">
+
+                        <div class="input-field">
+                            <input id="contact-fax" type="text" class="validate" [(ngModel)]="contact.fax" [ngModelOptions]="{standalone: true}">
+                            <label for="contact-fax">Fax</label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <textarea id="contact-notas" class="materialize-textarea" [(ngModel)]="contact.notas" [ngModelOptions]="{standalone: true}"></textarea>
+                    <label for="contact-notas">Notas</label>
+                </div>
+
+                <div class="botoes" *ngIf="!showLoader">
+                    <button activeButton="flat" (click)="saveContact()">Adicionar</button>
+                    <button activeButton="flat" (click)="cancelContact()">Cancelar</button>
+                </div>
+
+                <app-loader *ngIf="showLoader"></app-loader>
+
+            </div>
+
+            <div class="tabela" *ngIf="!showContactForm">
+
+                <button activeButton="flat" (click)="addContact()">Adicionar Contato</button>
+
+                <table class="bordered striped">
+                    <thead>
+                        <tr>
+                            <th data-field="nome">Nome</th>
+                            <th data-field="setor">Setor</th>
+                            <th data-field="contatos">Contatos</th>
+                            <th>&nbsp;</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr *ngFor="let contact of contacts">
+                            <td>{{contact.nome}}</td>
+                            <td>{{contact.setor}}</td>
+                            <td>{{contact.telefone}} / {{contact.celular}}</td>
+                            <td class="opcoes-itens">
+                                <a href="#" noLink (click)="deleteContact(contact.id)" checkCreate="empresas"><i class="material-icons">delete</i></a>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
 
         </div>
 

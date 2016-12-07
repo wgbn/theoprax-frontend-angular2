@@ -1,6 +1,7 @@
 import {Component, OnInit, Input} from '@angular/core';
 
 import {CompanyService} from '../company.service';
+import {EventEmitterService} from '../../shared/event-emitter.service';
 
 @Component({
     selector: 'app-company-list',
@@ -13,10 +14,13 @@ export class CompanyListComponent implements OnInit {
     @Input() showSearchInput: boolean = true;
 
     companies: Array<any> = [];
+    companySelected: number;
     showLoader: boolean = false;
     showNewCompany: boolean = false;
 
-    constructor(private companyService: CompanyService) { }
+    constructor(private companyService: CompanyService) {
+        EventEmitterService.get('onDeleteCompany').subscribe(data => this.onDeleteCompany(data));
+    }
 
     ngOnInit() {
         this.loadCompanies();
@@ -43,6 +47,32 @@ export class CompanyListComponent implements OnInit {
 
     newCompanyClick(): void {
         this.showNewCompany = true;
+    }
+
+    deleteCompany(id: number): void {
+        this.companySelected = id;
+        EventEmitterService.get('confirmService').emit({
+            title: 'Confirmação',
+            text: 'Tem certeza que deseja excluir esta empresa?',
+            action: 'onDeleteCompany'
+        });
+    }
+
+    onDeleteCompany(data: any): void {
+        if (data && this.companySelected) {
+            this.showLoader = true;
+            this.companyService.deleteCompany(this.companySelected).subscribe(
+                success => {
+                    console.log(success);
+                    this.showLoader = false;
+                    this.loadCompanies();
+                },
+                err => {
+                    this.showLoader = false;
+                    console.log(err);
+                }
+            );
+        }
     }
 
     keyUp(e: any): void {

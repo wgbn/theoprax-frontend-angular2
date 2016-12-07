@@ -21,4 +21,24 @@ export class CompanyService {
     return this.http.get('/company?q=' + text, true);
   }
 
+  getContacts(id: number): Observable<any> {
+    return this.http.get('/company/' + id + '/contact');
+  }
+
+  saveCompany(company: any): Observable<any> {
+    return this.http.post('/company', company, true);
+  }
+
+  saveContact(contact: any): Observable<any> {
+    return this.http.post('/company/contact', contact, true);
+  }
+
+  deleteCompany(id: number): Observable<any> {
+    return this.http.delete('/company/' + id, true);
+  }
+
+  deleteContact(id: number): Observable<any> {
+    return this.http.delete('/company/contact/' + id, true);
+  }
+
 }

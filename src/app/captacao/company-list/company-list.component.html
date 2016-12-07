@@ -12,6 +12,7 @@
                 <th data-field="id">Empresa</th>
                 <th data-field="name">Cidade/Uf</th>
                 <th data-field="price">Contatos</th>
+                <th>&nbsp;</th>
             </tr>
             </thead>
 
@@ -22,6 +23,9 @@
                 <td>{{company.cidade}}/{{company.uf}}</td>
                 <td>
                     <span *ngFor="let contact of company.contacts">{{contact.nome}}</span>
+                </td>
+                <td class="opcoes-itens">
+                    <a href="#" noLink (click)="deleteCompany(company.id)" checkCreate="empresas"><i class="material-icons">delete</i></a>
                 </td>
             </tr>
 

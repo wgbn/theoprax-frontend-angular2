@@ -22,7 +22,7 @@ export class CompanyService {
   }
 
   getContacts(id: number): Observable<any> {
-    return this.http.get('/company/' + id + '/contact');
+    return this.http.get('/company/' + id + '/contact', true);
   }
 
   saveCompany(company: any): Observable<any> {

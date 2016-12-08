@@ -8,6 +8,7 @@
 
     .company-content {
         @extend %flex-center-center;
+        @include align-items(flex-start);
 
         .botoes {
             @extend %flex-center-right;

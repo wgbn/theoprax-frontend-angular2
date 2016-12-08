@@ -81,4 +81,11 @@ export class CompanyListComponent implements OnInit {
         }
     }
 
+    onNewCompanyResult(e: any): void {
+        if (e) {
+            this.loadCompanies();
+            this.showNewCompany = false;
+        }
+    }
+
 }

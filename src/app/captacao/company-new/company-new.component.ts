@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, Output, EventEmitter} from '@angular/core';
 
 import {EventEmitterService} from '../../shared/event-emitter.service';
 import {CompanyService} from '../company.service';
@@ -17,19 +17,21 @@ export class CompanyNewComponent implements OnInit {
     showCompanyForm: boolean = true;
     showContactForm: boolean = false;
 
+    @Output() newCompanyResult: EventEmitter<any> = new EventEmitter<any>();
+
     constructor(private companyService: CompanyService) { }
 
     ngOnInit(): void { }
 
     saveCompany(): void {
         if (this.company.nome_fantasia && this.company.cnpj) {
-            
+
             this.showLoader = true;
 
             this.companyService.saveCompany(this.company).subscribe(
                 success => {
                     this.company = success.body.company;
-                    
+
                     this.companyService.getContacts(this.company.id).subscribe(
                         contacts => {
                             this.showLoader = false;
@@ -57,15 +59,16 @@ export class CompanyNewComponent implements OnInit {
 
     saveContact(): void {
         if (this.contact.nome && this.contact.email && this.company.id) {
-            
+
             this.showLoader = true;
             this.contact.company_id = this.company.id;
 
             this.companyService.saveContact(this.contact).subscribe(
-                success => {
+                success => {console.log(success);
                     this.showLoader = false;
-                    this.contacts.push(success.body);
+                    this.contacts.push(success.body.company_contact);
                     this.showContactForm = false;
+                    this.contact = {};
                 },
                 errCotact => {
                     this.showLoader = false;
@@ -86,6 +89,10 @@ export class CompanyNewComponent implements OnInit {
 
     addContact(): void {
         this.showContactForm = true;
+    }
+
+    finish(): void {
+        this.newCompanyResult.emit(true);
     }
 
     private showAlert(title: string, text:string): void {

@@ -19,7 +19,7 @@
             <tbody>
 
             <tr *ngFor="let company of companies">
-                <td>{{company.nome}}</td>
+                <td>{{company.nome_fantasia}}</td>
                 <td>{{company.cidade}}/{{company.uf}}</td>
                 <td>
                     <span *ngFor="let contact of company.contacts">{{contact.nome}}</span>
@@ -50,5 +50,5 @@
 </div>
 
 <app-drawer title="Nova Empresa" width="600px" [showDrawer]="showNewCompany" (drawerResult)="onDrawerResult($event)">
-    <app-company-new></app-company-new>
+    <app-company-new (newCompanyResult)="onNewCompanyResult($event)"></app-company-new>
 </app-drawer>

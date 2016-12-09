@@ -1,3 +1,37 @@
 <div class="task-list-component">
-    task list component
+
+    <div class="fixed-action-btn">
+        <a class="btn-floating btn-large red" (click)="addTaskClick()">
+            <i class="large material-icons">add</i>
+        </a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th data-field="no">#</th>
+                <th data-field="nome">Nome</th>
+                <th data-field="inicio">Início</th>
+                <th data-field="termino">Término</th>
+                <th data-field="duracao">Duração</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>Alvin</td>
+                <td>Eclair</td>
+                <td>$0.87</td>
+                <td>$0.87</td>
+                <td>$0.87</td>
+            </tr>
+
+        </tbody>
+    </table>
+
 </div>
+
+<app-drawer title="Nova Tarefa" width="400px" [showDrawer]="showNewTask" (drawerResult)="onDrawerResult($event)">
+    add task
+</app-drawer>

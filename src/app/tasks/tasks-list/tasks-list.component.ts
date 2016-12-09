@@ -10,11 +10,20 @@ export class TasksListComponent implements OnInit {
 
     id: number;
     showLoader: boolean = false;
+    showNewTask: boolean = false;
 
     constructor(private route: ActivatedRoute) { }
 
     ngOnInit() {
         this.id = this.route.parent.snapshot.params['id'];
+    }
+
+    addTaskClick(): void {
+        this.showNewTask = true;
+    }
+
+    onDrawerResult(e: any): void {
+        //
     }
 
 }

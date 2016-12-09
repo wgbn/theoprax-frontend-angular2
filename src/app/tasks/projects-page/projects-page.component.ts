@@ -9,7 +9,16 @@ export class ProjectsPageComponent implements OnInit {
 
     projects: Array<any> = [];
 
-    constructor() { }
+    constructor() {
+        this.projects = [
+            {
+                nome: 'projeto teste',
+                company: 'empresa teste',
+                contact: 'john snow',
+                id: 5
+            }
+        ];
+    }
 
     ngOnInit() { }
 

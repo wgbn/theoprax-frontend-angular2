@@ -17,6 +17,13 @@
             width: 90%;
             max-width: 960px;
             margin: 1em auto;
+
+            tr {
+                cursor: pointer;
+            }
+            tr:hover {
+                background-color: #e3f2fd;
+            }
         }
     }
 }

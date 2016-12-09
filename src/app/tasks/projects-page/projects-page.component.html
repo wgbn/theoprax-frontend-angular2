@@ -23,10 +23,10 @@
 
             <tbody>
 
-                <tr *ngFor="let project of projects">
-                    <td>Alvin</td>
-                    <td>Eclair</td>
-                    <td>$0.87</td>
+                <tr *ngFor="let project of projects" noLink="/tasks/{{project.id}}">
+                    <td>{{project.nome}}</td>
+                    <td>{{project.company}}</td>
+                    <td>{{project.contact}}</td>
                 </tr>
 
             </tbody>

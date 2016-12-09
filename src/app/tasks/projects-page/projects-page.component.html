@@ -1,0 +1,37 @@
+<div class="projects-page-component">
+
+    <app-layout></app-layout>
+
+    <div class="projects-content">
+
+        <app-barra-titulo title="Módulo de Projetos">
+            <!--li><a href="#" noLink (click)="newRoleClick()" class="btn">Nova Regra</a></li-->
+        </app-barra-titulo>
+
+        <div class="loader" *ngIf="showLoader">
+            <app-loader></app-loader>
+        </div>
+
+        <table class="striped bordered">
+            <thead>
+                <tr>
+                    <th data-field="projeto">Projeto</th>
+                    <th data-field="empresa">Empresa</th>
+                    <th data-field="contato">Contato</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let project of projects">
+                    <td>Alvin</td>
+                    <td>Eclair</td>
+                    <td>$0.87</td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

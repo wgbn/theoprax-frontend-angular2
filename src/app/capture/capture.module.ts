@@ -7,7 +7,7 @@ import { SharedModule } from '../shared/shared.module';
 
 import { CompanyService } from './company.service';
 
-import { CaptacaoPageComponent } from './captacao-page/captacao-page.component';
+import { CapturePageComponent } from './capture-page/capture-page.component';
 import { ProjetosListComponent } from './projetos-list/projetos-list.component';
 import { CompanyListComponent } from './company-list/company-list.component';
 import { ProspeccaoListComponent } from './prospeccao-list/prospeccao-list.component';
@@ -20,7 +20,7 @@ import { CompanyNewComponent } from './company-new/company-new.component';
     SharedModule
   ],
   declarations: [
-    CaptacaoPageComponent,
+    CapturePageComponent,
     ProjetosListComponent,
     CompanyListComponent,
     ProspeccaoListComponent,
@@ -30,4 +30,4 @@ import { CompanyNewComponent } from './company-new/company-new.component';
     CompanyService
   ]
 })
-export class CaptacaoModule { }
+export class CaptureModule { }

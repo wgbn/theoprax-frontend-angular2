@@ -16,7 +16,7 @@
             <thead>
                 <tr>
                     <th data-field="nome" class="regra">Papel</th>
-                    <th data-field="descricao" class="descricao">Descrição</th>
+                    <th data-field="descricao" class="descricao">Acessos</th>
                     <th>&nbsp;</th>
                 </tr>
             </thead>
@@ -24,7 +24,10 @@
             <tbody>
                 <tr *ngFor="let role of roles">
                     <td>{{role.nome}}</td>
-                    <td>{{role.descricao}}</td>
+                    <!--td>{{role.descricao}}</td-->
+                    <td class="accessses">
+                        <span *ngFor="let access of role.accesses">{{access.nome}}</span>
+                    </td>
                     <td class="opcoes-itens">
                         <a href="#" noLink (click)="deleteRole(role.id)" checkCreate="roles"><i class="material-icons">delete</i></a>
                     </td>

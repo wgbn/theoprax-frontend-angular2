@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import {RouterModule} from '@angular/router';
 
 import { TextMaskModule } from 'angular2-text-mask';
 import { MaterializeModule } from 'angular2-materialize';
@@ -26,6 +27,7 @@ import { CheckCreateDirective } from './directives/check-create.directive';
     imports: [
         CommonModule,
         FormsModule,
+        RouterModule,
         TextMaskModule,
         MaterializeModule
     ],
@@ -49,6 +51,7 @@ import { CheckCreateDirective } from './directives/check-create.directive';
     ],
     exports: [
         FormsModule,
+        RouterModule,
         ActiveButtonDirective,
         LayoutComponent,
         NoLinkDirective,

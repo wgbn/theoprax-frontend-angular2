@@ -1,0 +1,47 @@
+<div class="tasks-page-component">
+
+    <app-layout></app-layout>
+
+    <div class="tasks-content">
+
+        <app-barra-titulo title="Projeto XXX">
+            <!--li><a href="#" noLink (click)="newRoleClick()" class="btn">Nova Regra</a></li-->
+        </app-barra-titulo>
+
+        <div class="loader" *ngIf="showLoader">
+            <app-loader></app-loader>
+        </div>
+
+        <div class="row" materialize="tabs">
+            <div class="col s12 indigo lighten-5">
+                <ul class="tabs indigo lighten-5 abas">
+                    <li class="tab col s3"><a href="#tarefas" class="active" (click)="tabClick('tasks')">Tarefas</a></li>
+                    <li class="tab col s3"><a href="#grafico" (click)="tabClick('graph')">Gráfico</a></li>
+                    <li class="tab col s3"><a href="#kanban" (click)="tabClick('kanban')">Kanban</a></li>
+                    <li class="tab col s3"><a href="#calendario" (click)="tabClick('calendar')">Calendário</a></li>
+                </ul>
+            </div>
+
+            <!--div id="tarefas" class="col s12 area-tab">
+                tarefas
+            </div>
+
+            <div id="grafico" class="col s12 area-tab">
+                gantt
+            </div>
+
+            <div id="kanban" class="col s12 area-tab">
+                kanban
+            </div>
+
+            <div id="calendario" class="col s12 area-tab">
+                calendario
+            </div-->
+
+            <router-outlet></router-outlet>
+
+        </div>
+
+    </div>
+
+</div>

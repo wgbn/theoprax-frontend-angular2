@@ -1,0 +1,18 @@
+@import '../../../scss/imports';
+
+.tasks-page-component {
+    height: 100vh;
+    overflow: auto;
+
+    .tasks-content {
+        margin-top: 64px;
+        padding: 0;
+
+        .loader {
+            @extend %flex-center-center;
+            height: 80vh;
+        }
+
+
+    }
+}

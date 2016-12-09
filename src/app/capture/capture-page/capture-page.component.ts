@@ -4,11 +4,11 @@ import {Router} from '@angular/router';
 import {UtilsService} from '../../shared/utils.service';
 
 @Component({
-  selector: 'app-captacao-page',
-  templateUrl: './captacao-page.component.html',
-  styleUrls: ['./captacao-page.component.scss']
+  selector: 'app-capture-page',
+  templateUrl: './capture-page.component.html',
+  styleUrls: ['./capture-page.component.scss']
 })
-export class CaptacaoPageComponent implements OnInit {
+export class CapturePageComponent implements OnInit {
 
   constructor(private router: Router) { }
 

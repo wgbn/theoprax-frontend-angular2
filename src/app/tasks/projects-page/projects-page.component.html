@@ -25,7 +25,7 @@
 
                 <tr *ngFor="let project of projects" noLink="/project/{{project.id}}">
                     <td>{{project.nome}}</td>
-                    <td>{{project.company}}</td>
+                    <td>{{project.company.nome_fantasia}}</td>
                     <td>{{project.contact}}</td>
                 </tr>
 

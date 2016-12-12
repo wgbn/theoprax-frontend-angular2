@@ -1,21 +1,26 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { Location } from '@angular/common';
+import {Component, OnInit, Input} from '@angular/core';
+import {Location} from '@angular/common';
+import {Router} from '@angular/router';
 
 @Component({
-  selector: 'app-barra-titulo',
-  templateUrl: './barra-titulo.component.html',
-  styleUrls: ['./barra-titulo.component.scss']
+    selector: 'app-barra-titulo',
+    templateUrl: './barra-titulo.component.html',
+    styleUrls: ['./barra-titulo.component.scss']
 })
 export class BarraTituloComponent implements OnInit {
 
-  @Input() title: string;
+    @Input() title: string;
+    @Input() returnUrl: string = null;
 
-  constructor(private location: Location) { }
+    constructor(private location: Location, private router: Router) { }
 
-  ngOnInit() { }
+    ngOnInit() { }
 
-  return() {
-    this.location.back();
-  }
+    return() {
+        if (this.returnUrl === null)
+            this.location.back();
+        else
+            this.router.navigate([this.returnUrl]);
+    }
 
 }

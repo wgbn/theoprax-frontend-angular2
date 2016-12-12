@@ -13,6 +13,11 @@ import {TasksListComponent} from './tasks-list/tasks-list.component';
 import {TasksGraphComponent} from './tasks-graph/tasks-graph.component';
 import {TasksKanbanComponent} from './tasks-kanban/tasks-kanban.component';
 import {TasksCalendarComponent} from './tasks-calendar/tasks-calendar.component';
+import { ProjectPageComponent } from './project-page/project-page.component';
+import { ProjectDetailComponent } from './project-detail/project-detail.component';
+import { ProjectTeamComponent } from './project-team/project-team.component';
+import { ProjectDocumentComponent } from './project-document/project-document.component';
+import { ProjectDeliveryComponent } from './project-delivery/project-delivery.component';
 
 @NgModule({
     imports: [
@@ -29,7 +34,12 @@ import {TasksCalendarComponent} from './tasks-calendar/tasks-calendar.component'
         TasksListComponent,
         TasksGraphComponent,
         TasksKanbanComponent,
-        TasksCalendarComponent
+        TasksCalendarComponent,
+        ProjectPageComponent,
+        ProjectDetailComponent,
+        ProjectTeamComponent,
+        ProjectDocumentComponent,
+        ProjectDeliveryComponent
     ],
     providers: [
         ProjectService

@@ -1,0 +1,18 @@
+@import '../../../scss/imports';
+
+.project-page-component {
+    height: 100vh;
+    overflow: auto;
+
+    .project-content {
+        margin-top: 64px;
+        padding: 0;
+
+        .loader {
+            @extend %flex-center-center;
+            height: 80vh;
+        }
+
+
+    }
+}

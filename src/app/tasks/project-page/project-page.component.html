@@ -1,0 +1,31 @@
+<div class="project-page-component">
+
+    <app-layout></app-layout>
+
+    <div class="project-content">
+
+        <app-barra-titulo title="Projeto XXX" returnUrl="projects">
+            <li><a href="#" noLink (click)="tasksClick()" class="btn">Tarefas</a></li>
+        </app-barra-titulo>
+
+        <div class="loader" *ngIf="showLoader">
+            <app-loader></app-loader>
+        </div>
+
+        <div class="row" materialize="tabs">
+            <div class="col s12 indigo lighten-5">
+                <ul class="tabs indigo lighten-5 abas">
+                    <li class="tab col s3"><a href="#details" class="active" (click)="tabClick('detail')">Detalhes</a></li>
+                    <li class="tab col s3"><a href="#team" (click)="tabClick('team')">Equipe</a></li>
+                    <li class="tab col s3"><a href="#documents" (click)="tabClick('document')">Documentos</a></li>
+                    <li class="tab col s3"><a href="#deliveries" (click)="tabClick('delivery')">Entregas</a></li>
+                </ul>
+            </div>
+
+            <router-outlet></router-outlet>
+
+        </div>
+
+    </div>
+
+</div>

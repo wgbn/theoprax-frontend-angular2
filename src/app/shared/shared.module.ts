@@ -11,6 +11,8 @@ import { UtilsService } from './utils.service';
 import { EventEmitterService } from './event-emitter.service';
 import { HttpStatusService } from './http-status.service';
 
+//import { routerTransition } from './shared.animations';
+
 import { ActiveButtonDirective } from './directives/active-button.directive';
 import { NotFoundPageComponent } from './not-found-page/not-found-page.component';
 import { LayoutComponent } from './layout/layout.component';
@@ -60,7 +62,8 @@ import { CheckCreateDirective } from './directives/check-create.directive';
         DrawerComponent,
         AlertComponent,
         CheckRoleDirective,
-        CheckCreateDirective
+        CheckCreateDirective,
+        //routerTransition
     ]
 })
 export class SharedModule { }
